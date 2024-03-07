@@ -15,11 +15,21 @@ const app = createApp(App);
 app.use(ElementPlus, {
   locale: zhCn,
 });
-
-app.use(ElementPlus);
+// 全局组件
 app.use(gloablComponent);
 // svg
 import 'virtual:svg-icons-register';
 app.mount('#app');
 
 console.log(import.meta.env);
+
+//  测试代码，测试mock功能是否正常
+import axios from 'axios';
+axios({
+  url: '/api/user/login',
+  method: 'post',
+  data: {
+    username: 'admin',
+    password: '111111',
+  },
+});
