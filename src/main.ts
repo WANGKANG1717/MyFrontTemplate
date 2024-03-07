@@ -6,12 +6,18 @@ import 'element-plus/dist/index.css';
 // @ts-ignore
 import zhCn from 'element-plus/dist/locale/zh-cn.mjs';
 
+// 全局组件
+import gloablComponent from '@/components/index';
+
 const app = createApp(App);
 app.use(ElementPlus, {
   locale: zhCn,
 });
 
 app.use(ElementPlus);
+app.use(gloablComponent);
+// svg
+import 'virtual:svg-icons-register';
 app.mount('#app');
 
 console.log(import.meta.env);
