@@ -1,10 +1,15 @@
 import { createApp } from 'vue';
-import './style.css';
-import App from './App.vue';
+import App from '@/App.vue';
+import ElementPlus from 'element-plus';
+import 'element-plus/dist/index.css';
+// 忽略当前文件ts类型的检测否则有红色提示(打包会失败)
+// @ts-ignore
+import zhCn from 'element-plus/dist/locale/zh-cn.mjs';
 
-createApp(App).mount('#app');
+const app = createApp(App);
+app.use(ElementPlus, {
+  locale: zhCn,
+});
 
-const i = 10;
-for (let i = 0; i < 10; i++) {
-  console.log(i);
-}
+app.use(ElementPlus);
+app.mount('#app');
