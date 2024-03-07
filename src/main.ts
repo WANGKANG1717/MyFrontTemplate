@@ -24,7 +24,7 @@ app.mount('#app');
 console.log(import.meta.env);
 
 //  测试代码，测试mock功能是否正常
-import axios from 'axios';
+/* import axios from 'axios';
 axios({
   url: '/api/user/login',
   method: 'post',
@@ -33,3 +33,4 @@ axios({
     password: '111111',
   },
 });
+ */
