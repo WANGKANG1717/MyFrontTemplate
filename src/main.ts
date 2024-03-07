@@ -13,3 +13,5 @@ app.use(ElementPlus, {
 
 app.use(ElementPlus);
 app.mount('#app');
+
+console.log(import.meta.env);
