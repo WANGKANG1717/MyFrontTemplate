@@ -9,6 +9,8 @@ import zhCn from 'element-plus/dist/locale/zh-cn.mjs';
 // 全局组件
 import gloablComponent from '@/components/index';
 
+import '@/styles/index.scss';
+
 const app = createApp(App);
 app.use(ElementPlus, {
   locale: zhCn,

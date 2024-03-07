@@ -18,9 +18,14 @@
     </svg>
     <SvgIcon name="test2" color="green" width="500" height="500" />
     <SvgIcon name="test" color="blue" width="500" height="500" />
+    <h1 class="test">hahhahaha</h1>
   </div>
 </template>
 
 <script setup lang="ts"></script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+.test {
+  color: $color;
+}
+</style>
