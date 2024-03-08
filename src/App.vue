@@ -11,6 +11,7 @@ import request from '@/utils/request';
 import Test from '@/components/Test.vue';
 import { onMounted } from 'vue';
 
+import { reqLogin, reqUserInfo } from './api/user/user';
 // 测试request
 onMounted(() => {
   request({
@@ -28,6 +29,17 @@ onMounted(() => {
       console.log(err);
     },
   );
+
+  reqLogin({
+    username: 'admin',
+    password: '111111',
+  }).then((res) => {
+    console.log(res);
+  });
+
+  reqUserInfo().then((res) => {
+    console.log(res);
+  });
 });
 </script>
 
