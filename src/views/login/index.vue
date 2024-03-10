@@ -49,12 +49,12 @@ const login = async () => {
 
   try {
     await userStore.userLogin(loginForm);
-    // let redirect: any = Route.query.red;
-    // router.push({ path: redirect || '/' });
-    // ElNotification({
-    //   type: 'success',
-    //   message: '你好',
-    // });
+    let redirect: any = Route.query.red;
+    router.push({ path: redirect || '/' });
+    ElNotification({
+      type: 'success',
+      message: '你好',
+    });
   } catch (error) {
     ElNotification({
       type: 'error',

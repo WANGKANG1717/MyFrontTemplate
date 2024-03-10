@@ -1,15 +1,27 @@
-import { loginForm } from './../../api/user/type';
+import { reqLogin } from '@/api/user/user';
+import { loginForm, loginResponseData } from './../../api/user/type';
 
 // 创建用户相关的小仓库
 import { defineStore } from 'pinia';
+import { UserState } from './types/types';
+
 const useUserStore = defineStore('User', {
-  state: () => {
-    return {};
+  state: (): UserState => {
+    return {
+      token: localStorage.getItem('token') || '', // 用户登录后的token
+    };
   },
   getters: {},
   actions: {
-    userLogin(loginForm: loginForm) {
-      console.log('user login', loginForm);
+    async userLogin(loginForm: loginForm) {
+      const result: loginResponseData = await reqLogin(loginForm);
+      if (result.code === 200) {
+        this.token = result.data.token as string; // 保存token到state中
+        localStorage.setItem('token', result.data.token as string);
+        return 'login success';
+      } else {
+        return Promise.reject(result.data.message);
+      }
     },
   },
 });
