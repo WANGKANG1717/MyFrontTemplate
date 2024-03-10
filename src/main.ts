@@ -11,6 +11,8 @@ import '@/styles/index.scss';
 import 'virtual:svg-icons-register';
 // 引入路由
 import router from '@/router';
+// 引入 store
+import pinia from '@/store';
 
 const app = createApp(App);
 app.use(ElementPlus, {
@@ -19,7 +21,8 @@ app.use(ElementPlus, {
 // 全局组件
 app.use(gloablComponent);
 app.use(router);
+app.use(pinia);
 
 app.mount('#app');
 
-console.log(import.meta.env);
+// console.log(import.meta.env);
