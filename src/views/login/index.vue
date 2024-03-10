@@ -4,16 +4,21 @@
       <el-col :span="12" :xs="0"></el-col>
       <el-col :span="12" :xs="24">
         <div class="login_form_container">
-          <el-form class="login_form">
+          <el-form
+            class="login_form"
+            ref="loginFormRef"
+            :rules="loginFormRules"
+            :model="loginForm"
+          >
             <h1 class="h1">Hello</h1>
             <h2>欢迎登录</h2>
-            <el-form-item>
+            <el-form-item prop="username">
               <el-input
                 :prefix-icon="User"
                 v-model="loginForm.username"
               ></el-input>
             </el-form-item>
-            <el-form-item>
+            <el-form-item prop="password">
               <el-input
                 type="password"
                 v-model="loginForm.password"
@@ -35,17 +40,63 @@
 
 <script setup lang="ts">
 import { User, Lock } from '@element-plus/icons-vue';
-import { reactive } from 'vue';
+import { reactive, ref } from 'vue';
 import useUserStore from '@/store/modules/user';
 import { useRouter, useRoute } from 'vue-router';
 import { ElNotification } from 'element-plus';
+import getTime from '@/utils/time';
 
 let loginForm = reactive({ username: '', password: '' });
+const loginFormRef = ref();
 let userStore = useUserStore();
 let router = useRouter();
 let Route = useRoute();
+
+const validatorUsername = (rule: any, value: string, callback: any) => {
+  // rule: 校验规则
+  // value: 输入值
+  // callback: 回调函数
+  // /^\d{5, 10}$/.test(value)
+  // console.log(rule);
+  // console.log(value);
+  if (value.length < 5 || value.length > 10) {
+    callback(new Error('账号长度为5-10位'));
+  } else {
+    callback();
+  }
+};
+
+const loginFormRules = ref({
+  username: [
+    // {
+    //   required: true,
+    //   min: 4,
+    //   max: 10,
+    //   message: '账号长度为4-10位',
+    //   trigger: 'blur',
+    // },
+    // 自定有校验表单
+    {
+      trigger: 'blur',
+      validator: validatorUsername,
+    },
+  ],
+  password: [
+    { required: true, min: 4, max: 10, message: '请输入密码', trigger: 'blur' },
+  ],
+});
+
 const login = async () => {
   console.log(loginForm);
+  try {
+    await loginFormRef.value.validate();
+  } catch (error) {
+    ElNotification({
+      type: 'error',
+      message: '表单校验失败，请检查！',
+    });
+    return;
+  }
 
   try {
     await userStore.userLogin(loginForm);
@@ -53,12 +104,13 @@ const login = async () => {
     router.push({ path: redirect || '/' });
     ElNotification({
       type: 'success',
-      message: '你好',
+      message: `HI, ${getTime()}好`,
     });
   } catch (error) {
+    console.log(error);
     ElNotification({
       type: 'error',
-      message: (error as Error).message,
+      message: error as string,
     });
   }
 
