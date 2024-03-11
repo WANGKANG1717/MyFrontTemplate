@@ -3,4 +3,5 @@
 export default {
   title: 'WANGKANG',
   logo: './public/logo_wk.ico',
+  logoHidden: false,
 };
