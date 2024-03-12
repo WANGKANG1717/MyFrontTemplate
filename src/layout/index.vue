@@ -14,7 +14,7 @@
       <div class="layout_tabbar">222</div>
       <!-- 内容展示区域 -->
       <div class="layout_main">
-        <div class="main">333</div>
+        <div class="main"><Main /></div>
       </div>
     </div>
   </div>
@@ -23,6 +23,7 @@
 import Logo from './logo/index.vue';
 import NavigationBar from './navigationBar/index.vue';
 import useUserStore from '@/store/modules/user';
+import Main from './main/index.vue';
 
 const userStore = useUserStore();
 </script>
