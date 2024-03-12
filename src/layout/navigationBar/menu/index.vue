@@ -1,7 +1,11 @@
 <template>
   <template v-for="item in menuList" :key="item.path">
     <!-- 没有子路由 -->
-    <el-menu-item v-if="!item.children && !item.meta.hidden" :index="item.path">
+    <el-menu-item
+      v-if="!item.children && !item.meta.hidden"
+      :index="item.path"
+      @click="goRouter"
+    >
       <template #title>
         <el-icon>
           <component :is="item.meta.icon"></component>
@@ -43,7 +47,13 @@
 </template>
 
 <script setup lang="ts">
+import { useRouter } from 'vue-router';
+
 defineProps(['menuList']);
+const router = useRouter();
+const goRouter = (vc: any) => {
+  router.push(vc.index);
+};
 </script>
 
 <script lang="ts">
