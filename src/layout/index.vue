@@ -2,14 +2,20 @@
   <div class="layout_container">
     <!-- 左侧菜单 -->
     <!-- :class="{ fold: useSeet.fold ? true : false }" -->
-    <div class="layout_slider">
+    <div
+      class="layout_slider"
+      :class="{ fold: layoutSettingStore.fold ? true : false }"
+    >
       <!-- 图标 -->
       <Logo />
       <!-- 导航栏 -->
       <NavigationBar :menuList="userStore.menuRoutes" />
     </div>
     <!-- 右侧内容 -->
-    <div class="layout_right">
+    <div
+      class="layout_right"
+      :class="{ fold: layoutSettingStore.fold ? true : false }"
+    >
       <!-- 顶部导航 -->
       <div class="layout_tabbar"><TabBar /></div>
       <!-- 内容展示区域 -->
@@ -21,12 +27,14 @@
 </template>
 <script setup lang="ts">
 import Logo from './logo/index.vue';
-import NavigationBar from './navigationBar/index.vue';
-import useUserStore from '@/store/modules/user';
 import Main from './main/index.vue';
 import TabBar from './tabbar/index.vue';
+import NavigationBar from './navigationBar/index.vue';
+import useUserStore from '@/store/modules/user';
+import useLayoutSettingStore from '@/store/modules/setting';
 
 const userStore = useUserStore();
+const layoutSettingStore = useLayoutSettingStore();
 </script>
 
 <script lang="ts">

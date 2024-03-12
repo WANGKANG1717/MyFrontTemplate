@@ -1,12 +1,14 @@
 <template>
   <div class="logo" v-if="!setting.logoHidden">
     <img class="img" :src="setting.logo" />
-    <p>{{ setting.title }}</p>
+    <p v-if="!layoutSettingStore.fold">{{ setting.title }}</p>
   </div>
 </template>
 
 <script setup lang="ts">
 import setting from '@/setting';
+import useLayoutSettingStore from '@/store/modules/setting';
+const layoutSettingStore = useLayoutSettingStore();
 </script>
 
 <script lang="ts">
