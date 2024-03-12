@@ -1,6 +1,16 @@
 // 静态路由配置
 export const constantRoute = [
   {
+    path: '/login',
+    name: 'Login',
+    component: () => import('@/views/login/index.vue'),
+    meta: {
+      title: '登录',
+      hidden: true,
+      icon: 'User',
+    },
+  },
+  {
     path: '/',
     name: 'Layout',
     component: () => import('@/layout/index.vue'),
@@ -41,7 +51,7 @@ export const constantRoute = [
     meta: {
       title: '权限管理',
       hidden: false,
-      icon: 'Lock',
+      icon: 'Setting',
     },
     redirect: '/acl/user',
     children: [
