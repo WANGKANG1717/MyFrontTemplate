@@ -22,6 +22,7 @@
         !item.children[0].meta.hidden
       "
       :index="item.children[0].path"
+      @click="goRouter"
     >
       <el-icon>
         <component :is="item.children[0].meta.icon"></component>

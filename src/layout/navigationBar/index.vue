@@ -4,7 +4,8 @@
       background-color="$base-menu-background"
       text-color="white"
       active-text-color="skyblue"
-      :collapse="true"
+      :default-active="route.path"
+      :collapse="false"
     >
       <Menu :menuList="menuList" />
     </el-menu>
@@ -14,6 +15,8 @@
 <script setup lang="ts">
 import Menu from './menu/index.vue';
 defineProps(['menuList']);
+import { useRoute } from 'vue-router';
+const route = useRoute();
 </script>
 
 <style lang="scss" scoped>
