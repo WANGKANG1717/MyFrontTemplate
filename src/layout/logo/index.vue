@@ -33,8 +33,6 @@ export default {
   p {
     font-size: $base-logo-title-fontSize;
     margin-left: 10px;
-    word-wrap: break-word; // title过长自动换行
-    // overflow-wrap: break-word;
   }
 }
 </style>
