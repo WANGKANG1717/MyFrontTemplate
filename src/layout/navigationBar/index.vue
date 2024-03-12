@@ -1,6 +1,11 @@
 <template>
   <el-scrollbar class="scrollbar">
-    <el-menu background-color="$base-menu-background" text-color="white">
+    <el-menu
+      background-color="$base-menu-background"
+      text-color="white"
+      active-text-color="skyblue"
+      :collapse="true"
+    >
       <Menu :menuList="menuList" />
     </el-menu>
   </el-scrollbar>

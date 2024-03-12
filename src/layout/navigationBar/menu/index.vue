@@ -6,11 +6,11 @@
       :index="item.path"
       @click="goRouter"
     >
+      <el-icon>
+        <component :is="item.meta.icon"></component>
+      </el-icon>
       <template #title>
-        <el-icon>
-          <component :is="item.meta.icon"></component>
-        </el-icon>
-        {{ item.meta.title }}
+        <span>{{ item.meta.title }}</span>
       </template>
     </el-menu-item>
     <!-- 只有一个子路由 -->
@@ -23,11 +23,11 @@
       "
       :index="item.children[0].path"
     >
+      <el-icon>
+        <component :is="item.children[0].meta.icon"></component>
+      </el-icon>
       <template #title>
-        <el-icon>
-          <component :is="item.children[0].meta.icon"></component>
-        </el-icon>
-        {{ item.children[0].meta.title }}
+        <span>{{ item.children[0].meta.title }}</span>
       </template>
     </el-menu-item>
     <!-- 有多个子路由 -->
@@ -39,7 +39,7 @@
         <el-icon>
           <component :is="item.meta.icon"></component>
         </el-icon>
-        {{ item.meta.title }}
+        <span>{{ item.meta.title }}</span>
       </template>
       <Menu :menuList="item.children"></Menu>
     </el-sub-menu>
@@ -62,4 +62,4 @@ export default {
 };
 </script>
 
-<style scoped></style>
+<style lang="scss" scoped></style>
