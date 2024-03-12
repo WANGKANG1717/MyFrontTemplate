@@ -4,13 +4,9 @@
     <!-- :class="{ fold: useSeet.fold ? true : false }" -->
     <div class="layout_slider">
       <!-- 图标 -->
-      <logo class="logo"></logo>
+      <Logo />
       <!-- 导航栏 -->
-      <el-scrollbar class="scrollbar">
-        <el-menu class="menu" background-color="#001529" text-color="#959ea6">
-          <!-- <Menu :menuList="useStore.menuRoute"></Menu> -->
-        </el-menu>
-      </el-scrollbar>
+      <NavigationBar :menuList="userStore.menuRoutes" />
     </div>
     <!-- 右侧内容 -->
     <div class="layout_right">
@@ -24,16 +20,11 @@
   </div>
 </template>
 <script setup lang="ts">
-// import logo from '@/layout/logo/logo.vue';
-// import Menu from '@/layout/menu/menu.vue';
-// import Main from '@/layout/main/index.vue';
-// import tabba from '@/layout/tabba/tabba.vue';
-// import { useCounterStore } from '@/stores/counter';
+import Logo from './logo/index.vue';
+import NavigationBar from './navigationBar/index.vue';
+import useUserStore from '@/store/modules/user';
 
-// import { SettingStore } from '@/stores/SettingStore';
-
-// let useStore = useCounterStore();
-// let useSeet = SettingStore();
+const userStore = useUserStore();
 </script>
 
 <style scoped lang="scss">
@@ -50,20 +41,18 @@
   .layout_slider {
     height: 100vh;
     width: $base-menu-width;
-    min-width: $base-menu-min-width;
     background-color: $base-menu-background;
     order: 0;
     transition: all 0.3s;
     color: #959ea6;
+
     .scrollbar {
       width: 100%;
       height: calc(100vh - $base-menu-logo-height);
     }
+
     &.fold {
-      width: $base-menu-min-width;
-    }
-    .logo {
-      left: 40px;
+      width: $base-menu-fold-width;
     }
   }
   .layout_right {
@@ -75,12 +64,11 @@
     transition: all 0.3s;
 
     &.fold {
-      width: calc(100vw - $base-menu-min-width);
+      width: calc(100vw - $base-menu-fold-width);
     }
 
     .layout_tabbar {
       height: $base-layout-tabbar-height;
-      min-height: $base-layout-tabbar-min-height;
       width: 100%;
       border-bottom: solid 1px #959ea6;
     }
@@ -93,6 +81,8 @@
       padding: 20px;
       .main {
         width: 100%;
+        height: 4000px;
+        background-color: aliceblue;
       }
     }
   }
