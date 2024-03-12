@@ -14,9 +14,15 @@
 
 <script setup lang="ts">
 import Menu from './menu/index.vue';
-defineProps(['menuList']);
 import { useRoute } from 'vue-router';
+defineProps(['menuList']);
 const route = useRoute();
+</script>
+
+<script lang="ts">
+export default {
+  name: 'NavigationBar',
+};
 </script>
 
 <style lang="scss" scoped>

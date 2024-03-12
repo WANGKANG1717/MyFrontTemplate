@@ -9,6 +9,12 @@
 
 <script setup lang="ts"></script>
 
+<script lang="ts">
+export default {
+  name: 'Main1',
+};
+</script>
+
 <style lang="scss" scoped>
 // 定义动画效果
 .fade-enter-from {

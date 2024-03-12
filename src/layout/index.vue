@@ -11,7 +11,7 @@
     <!-- 右侧内容 -->
     <div class="layout_right">
       <!-- 顶部导航 -->
-      <div class="layout_tabbar">222</div>
+      <div class="layout_tabbar"><TabBar /></div>
       <!-- 内容展示区域 -->
       <div class="layout_main">
         <div class="main"><Main /></div>
@@ -24,8 +24,15 @@ import Logo from './logo/index.vue';
 import NavigationBar from './navigationBar/index.vue';
 import useUserStore from '@/store/modules/user';
 import Main from './main/index.vue';
+import TabBar from './tabbar/index.vue';
 
 const userStore = useUserStore();
+</script>
+
+<script lang="ts">
+export default {
+  name: 'Layout',
+};
 </script>
 
 <style scoped lang="scss">
@@ -33,7 +40,6 @@ const userStore = useUserStore();
   display: flex;
   width: 100vw;
   height: 100vh;
-  background: red;
   flex-direction: row;
 
   .layout_slider {
@@ -42,7 +48,7 @@ const userStore = useUserStore();
     background-color: $base-menu-background;
     order: 0;
     transition: all 0.3s;
-    color: #959ea6;
+    color: white;
 
     &.fold {
       width: $base-menu-fold-width;
@@ -67,6 +73,7 @@ const userStore = useUserStore();
     }
 
     .layout_main {
+      background-color: aquamarine;
       width: 100%;
       height: calc(100vh - $base-layout-tabbar-height);
 
