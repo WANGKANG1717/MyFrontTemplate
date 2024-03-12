@@ -29,9 +29,6 @@ const userStore = useUserStore();
 </script>
 
 <style scoped lang="scss">
-.menu {
-  border: 0px;
-}
 .layout_container {
   display: flex;
   width: 100vw;
@@ -46,11 +43,6 @@ const userStore = useUserStore();
     order: 0;
     transition: all 0.3s;
     color: #959ea6;
-
-    .scrollbar {
-      width: 100%;
-      height: calc(100vh - $base-menu-logo-height);
-    }
 
     &.fold {
       width: $base-menu-fold-width;

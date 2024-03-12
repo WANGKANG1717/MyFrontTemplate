@@ -41,7 +41,7 @@
         </el-icon>
         <span>{{ item.meta.title }}</span>
       </template>
-      <Menu :menuList="item.children"></Menu>
+      <Menu1 :menuList="item.children"></Menu1>
     </el-sub-menu>
   </template>
 </template>
@@ -58,8 +58,12 @@ const goRouter = (vc: any) => {
 
 <script lang="ts">
 export default {
-  name: 'Menu',
+  name: 'Menu1',
 };
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+.el-menu-item {
+  background-color: $base-menu-background;
+}
+</style>
