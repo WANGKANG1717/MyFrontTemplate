@@ -34,8 +34,11 @@ const useUserStore = defineStore('User', {
       if (result.code === 200) {
         this.username = result.data.checkUser.username;
         this.avatar = result.data.checkUser.avatar;
+        return 'ok';
+      } else {
+        // return Promise.reject(result.data.message);
+        return Promise.reject('获取用户信息失败');
       }
-      return 'ok';
     },
     logout() {
       this.token = '';
