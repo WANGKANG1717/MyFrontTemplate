@@ -2,13 +2,17 @@
   <el-button icon="Refresh" circle @click="refresh" />
   <el-button icon="FullScreen" circle @click="fullScreen" />
   <el-button icon="Setting" circle />
-  <el-dropdown>
+  <el-dropdown @visible-change="handleVisibleChange">
     <div class="el-dropdown-link">
-      <img
-        src="../../../../public/logo_wk.ico"
-        style="width: 30px; height: 30px; margin: 10px"
-      />
-      <span>admin</span>
+      <img :src="userStore.avatar" class="avatar" />
+      <span class="el-dropdown-link-text">{{ userStore.username }}</span>
+      <el-icon class="el-dropdown-link-arrow">
+        <transition name="icon-fade">
+          <component
+            :is="dropdownVisible ? 'ArrowUp' : 'ArrowDown'"
+          ></component>
+        </transition>
+      </el-icon>
     </div>
     <template #dropdown>
       <el-dropdown-menu>
@@ -23,8 +27,12 @@
 </template>
 
 <script setup lang="ts">
+import { ref } from 'vue';
 import useLayoutSettingStore from '@/store/modules/setting';
+import useUserStore from '@/store/modules/user';
 const layoutSettingStore = useLayoutSettingStore();
+const userStore = useUserStore();
+
 // 刷新页面
 const refresh = () => {
   layoutSettingStore.refresh = !layoutSettingStore.refresh;
@@ -41,6 +49,12 @@ const fullScreen = () => {
     document.exitFullscreen();
   }
 };
+
+// 下拉菜单 控制箭头方向
+const dropdownVisible = ref(false);
+const handleVisibleChange = (val: boolean) => {
+  dropdownVisible.value = val;
+};
 </script>
 
 <script lang="ts">
@@ -50,10 +64,47 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+$icon-size: 35px;
+$margin-left: 12px;
+
+.el-button {
+  width: $icon-size;
+  height: $icon-size;
+  // margin-left: $margin-left;
+}
 .el-dropdown-link {
   display: flex;
   align-items: center;
   margin-right: 20px;
   font-size: 17px;
+
+  .avatar {
+    width: $icon-size;
+    height: $icon-size;
+    margin-left: $margin-left;
+    border-radius: 50%;
+  }
+
+  .el-dropdown-link-text {
+    font-size: 17px;
+    margin-left: $margin-left;
+  }
+  .el-dropdown-link-arrow {
+    margin-left: 5px;
+    font-size: 20px;
+  }
+
+  // 定义动画效果
+  .icon-fade-enter-from {
+    opacity: 0;
+    transform: scale(0);
+  }
+  .icon-fade-enter-active {
+    transition: all 0.2s;
+  }
+  .icon-fade-enter-to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 </style>
