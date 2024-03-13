@@ -26,6 +26,7 @@
   </div>
 </template>
 <script setup lang="ts">
+import { onMounted } from 'vue';
 import Logo from './logo/index.vue';
 import Main from './main/index.vue';
 import TabBar from './tabbar/index.vue';
@@ -35,6 +36,10 @@ import useLayoutSettingStore from '@/store/modules/setting';
 
 const userStore = useUserStore();
 const layoutSettingStore = useLayoutSettingStore();
+
+onMounted(() => {
+  userStore.getUserInfo();
+});
 </script>
 
 <script lang="ts">
