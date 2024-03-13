@@ -16,11 +16,8 @@
     </div>
     <template #dropdown>
       <el-dropdown-menu>
-        <el-dropdown-item>Action 1</el-dropdown-item>
-        <el-dropdown-item>Action 2</el-dropdown-item>
-        <el-dropdown-item>Action 3</el-dropdown-item>
-        <el-dropdown-item disabled>Action 4</el-dropdown-item>
-        <el-dropdown-item divided>Action 5</el-dropdown-item>
+        <el-dropdown-item>个人信息</el-dropdown-item>
+        <el-dropdown-item @click="logout">退出登录</el-dropdown-item>
       </el-dropdown-menu>
     </template>
   </el-dropdown>
@@ -28,10 +25,21 @@
 
 <script setup lang="ts">
 import { ref } from 'vue';
+import { useRouter, useRoute } from 'vue-router';
 import useLayoutSettingStore from '@/store/modules/setting';
 import useUserStore from '@/store/modules/user';
+
+const $router = useRouter();
+const $route = useRoute();
 const layoutSettingStore = useLayoutSettingStore();
 const userStore = useUserStore();
+
+// 退出登录
+const logout = () => {
+  // 三件事 1. 发请求告诉服务器退出登录 2. 清除本地的token 3. 跳转到登录页面
+  userStore.logout();
+  $router.push({ path: '/login', query: { redirect: $route.path } });
+};
 
 // 刷新页面
 const refresh = () => {
