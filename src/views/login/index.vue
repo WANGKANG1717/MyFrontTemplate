@@ -90,7 +90,6 @@ const loginFormRules = ref({
 });
 
 const login = async () => {
-  console.log(loginForm);
   try {
     await loginFormRef.value.validate();
   } catch (error) {
