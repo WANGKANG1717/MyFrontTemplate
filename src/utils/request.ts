@@ -11,7 +11,6 @@ const request = axios.create({
 request.interceptors.request.use((config) => {
   //在发送请求之前做一些处理
   const userStore = useUserStore();
-  console.log(userStore.token);
   if (userStore.token) {
     config.headers.token = userStore.token;
   }
