@@ -1,21 +1,32 @@
 <template>
-  <el-icon @click="handleClick">
+  <el-icon @click="handleClick" style="margin: 0px 20px; font-size: 22px">
     <component :is="layoutSettingStore.fold ? 'Expand' : 'Fold'"></component>
   </el-icon>
   <el-breadcrumb separator-icon="ArrowRight">
-    <el-breadcrumb-item :to="{ path: '/' }">homepage</el-breadcrumb-item>
-    <el-breadcrumb-item>promotion management</el-breadcrumb-item>
-    <el-breadcrumb-item>promotion list</el-breadcrumb-item>
-    <el-breadcrumb-item>promotion detail</el-breadcrumb-item>
+    <!-- 智慧显示拥有title的路由 -->
+    <el-breadcrumb-item
+      v-for="(item, index) in $route.matched"
+      :key="index"
+      :to="{ path: item.path }"
+      v-show="item.meta.title"
+    >
+      <el-icon class="breadcrumb-icon">
+        <component :is="item.meta.icon"></component>
+      </el-icon>
+      <span class="breadcrumb-title">{{ item.meta.title }}</span>
+    </el-breadcrumb-item>
   </el-breadcrumb>
 </template>
 
 <script setup lang="ts">
 import useLayoutSettingStore from '@/store/modules/setting';
+import { useRoute } from 'vue-router';
 const layoutSettingStore = useLayoutSettingStore();
 const handleClick = () => {
   layoutSettingStore.fold = !layoutSettingStore.fold;
 };
+
+const $route = useRoute();
 </script>
 
 <script lang="ts">
@@ -25,8 +36,10 @@ export default {
 </script>
 
 <style scoped>
-.el-icon {
-  margin: 0px 20px;
-  font-size: 22px;
+.breadcrumb-icon {
+  margin-right: 5px;
+}
+.breadcrumb-title {
+  font-size: 15px;
 }
 </style>

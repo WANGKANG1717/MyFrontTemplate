@@ -1,5 +1,6 @@
 // 静态路由配置
 export const constantRoute = [
+  /* 登录 */
   {
     path: '/login',
     name: 'Login',
@@ -10,14 +11,15 @@ export const constantRoute = [
       icon: 'User',
     },
   },
+  /* 主页 */
   {
     path: '/',
     name: 'Layout',
     component: () => import('@/layout/index.vue'),
     meta: {
-      title: '框架',
+      title: '',
       hidden: false,
-      icon: 'House',
+      icon: '',
     },
     redirect: '/home',
     children: [
@@ -33,6 +35,7 @@ export const constantRoute = [
       },
     ],
   },
+  /* 数据大屏 */
   {
     path: '/screen',
     name: 'Screen',
