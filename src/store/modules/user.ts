@@ -5,11 +5,12 @@ import { loginForm, loginResponseData } from './../../api/user/type';
 import { defineStore } from 'pinia';
 import { UserState } from './types/types';
 import { constantRoute } from '@/router/routes';
+import { SET_TOKEN, GET_TOKEN, REMOVE_TOKEN } from '@/utils/token';
 
 const useUserStore = defineStore('User', {
   state: (): UserState => {
     return {
-      token: localStorage.getItem('token') || '', // 用户登录后的token
+      token: GET_TOKEN() || '', // 用户登录后的token
       menuRoutes: constantRoute, // 菜单路由
       username: '', // 用户名
       avatar: '', // 用户头像
@@ -21,8 +22,7 @@ const useUserStore = defineStore('User', {
     async userLogin(loginForm: loginForm) {
       const result: loginResponseData = await reqLogin(loginForm);
       if (result.code === 200) {
-        this.token = result.data.token as string; // 保存token到state中
-        localStorage.setItem('token', result.data.token as string);
+        SET_TOKEN(result.data.token as string); // 保存token到本地存储
         return 'login success';
       } else {
         return Promise.reject(result.data.message);
@@ -36,6 +36,12 @@ const useUserStore = defineStore('User', {
         this.avatar = result.data.checkUser.avatar;
       }
       return 'ok';
+    },
+    logout() {
+      this.token = '';
+      this.username = '';
+      this.avatar = '';
+      REMOVE_TOKEN();
     },
   },
 });
