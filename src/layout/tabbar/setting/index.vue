@@ -1,5 +1,5 @@
 <template>
-  <el-button icon="Refresh" circle />
+  <el-button icon="Refresh" circle @click="refresh" />
   <el-button icon="FullScreen" circle />
   <el-button icon="Setting" circle />
   <el-dropdown>
@@ -22,7 +22,13 @@
   </el-dropdown>
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import useLayoutSettingStore from '@/store/modules/setting';
+const layoutSettingStore = useLayoutSettingStore();
+const refresh = () => {
+  layoutSettingStore.refresh = !layoutSettingStore.refresh;
+};
+</script>
 
 <script lang="ts">
 export default {
