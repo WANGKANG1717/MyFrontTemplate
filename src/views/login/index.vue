@@ -49,8 +49,8 @@ import getTime from '@/utils/time';
 let loginForm = reactive({ username: '', password: '' });
 const loginFormRef = ref();
 let userStore = useUserStore();
-let router = useRouter();
-let Route = useRoute();
+let $router = useRouter();
+let $route = useRoute();
 
 const validatorUsername = (rule: any, value: string, callback: any) => {
   // rule: 校验规则
@@ -59,7 +59,9 @@ const validatorUsername = (rule: any, value: string, callback: any) => {
   // /^\d{5, 10}$/.test(value)
   // console.log(rule);
   // console.log(value);
-  if (value.length < 5 || value.length > 10) {
+  if (!value || !value.trim()) {
+    callback(new Error('请输入账号'));
+  } else if (value.length < 5 || value.length > 10) {
     callback(new Error('账号长度为5-10位'));
   } else {
     callback();
@@ -82,7 +84,8 @@ const loginFormRules = ref({
     },
   ],
   password: [
-    { required: true, min: 4, max: 10, message: '请输入密码', trigger: 'blur' },
+    { required: true, message: '请输入密码', trigger: 'blur' },
+    { min: 6, max: 16, message: '密码长度为6-16位', trigger: 'blur' },
   ],
 });
 
@@ -100,8 +103,8 @@ const login = async () => {
 
   try {
     await userStore.userLogin(loginForm);
-    let redirect: any = Route.query.red;
-    router.push({ path: redirect || '/' });
+    let redirect: any = $route.query.redirect;
+    $router.push({ path: redirect || '/' });
     ElNotification({
       type: 'success',
       message: `HI, ${getTime()}好`,

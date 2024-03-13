@@ -4,7 +4,7 @@
       background-color="$base-menu-background"
       text-color="white"
       active-text-color="skyblue"
-      :default-active="route.path"
+      :default-active="$route.path"
       :collapse="layoutSettingStore.fold"
       :collapse-transition="false"
       popper-class="popper-class"
@@ -19,7 +19,7 @@ import Menu from './menu/index.vue';
 import { useRoute } from 'vue-router';
 import useLayoutSettingStore from '@/store/modules/setting';
 defineProps(['menuList']);
-const route = useRoute();
+const $route = useRoute();
 const layoutSettingStore = useLayoutSettingStore();
 </script>
 

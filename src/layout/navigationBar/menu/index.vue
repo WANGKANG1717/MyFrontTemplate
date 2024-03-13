@@ -51,9 +51,9 @@
 import { useRouter } from 'vue-router';
 
 defineProps(['menuList']);
-const router = useRouter();
+const $router = useRouter();
 const goRouter = (vc: any) => {
-  router.push(vc.index);
+  $router.push(vc.index);
 };
 </script>
 
