@@ -1,4 +1,4 @@
-import { reqLogin } from '@/api/user/user';
+import { reqLogin, reqUserInfo } from '@/api/user/user';
 import { loginForm, loginResponseData } from './../../api/user/type';
 
 // 创建用户相关的小仓库
@@ -10,11 +10,14 @@ const useUserStore = defineStore('User', {
   state: (): UserState => {
     return {
       token: localStorage.getItem('token') || '', // 用户登录后的token
-      menuRoutes: constantRoute,
+      menuRoutes: constantRoute, // 菜单路由
+      username: '', // 用户名
+      avatar: '', // 用户头像
     };
   },
   getters: {},
   actions: {
+    // 登录
     async userLogin(loginForm: loginForm) {
       const result: loginResponseData = await reqLogin(loginForm);
       if (result.code === 200) {
@@ -24,6 +27,15 @@ const useUserStore = defineStore('User', {
       } else {
         return Promise.reject(result.data.message);
       }
+    },
+    // 获取用户信息
+    async getUserInfo() {
+      const result = await reqUserInfo();
+      if (result.code === 200) {
+        this.username = result.data.checkUser.username;
+        this.avatar = result.data.checkUser.avatar;
+      }
+      return 'ok';
     },
   },
 });
