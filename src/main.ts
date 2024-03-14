@@ -22,7 +22,8 @@ app.use(ElementPlus, {
 app.use(gloablComponent);
 app.use(router);
 app.use(pinia);
-
+// 引入路由鉴权文件
+import './permission';
 app.mount('#app');
 
 // console.log(import.meta.env);
