@@ -1,7 +1,12 @@
 <template>
-  <el-icon @click="handleClick" style="margin: 0px 20px; font-size: 22px">
+  <!-- <el-icon @click="handleClick" style="margin: 0px 20px; font-size: 22px">
     <component :is="layoutSettingStore.fold ? 'Expand' : 'Fold'"></component>
-  </el-icon>
+  </el-icon> -->
+  <el-button
+    @click="handleClick"
+    :icon="layoutSettingStore.fold ? 'Expand' : 'Fold'"
+    class="layout-fold-btn"
+  />
   <el-breadcrumb separator-icon="ArrowRight">
     <!-- 智慧显示拥有title的路由 -->
     <el-breadcrumb-item
@@ -36,6 +41,15 @@ export default {
 </script>
 
 <style scoped>
+.layout-fold-btn {
+  margin: 0px 20px 0px 10px;
+  padding: 0px;
+  font-size: 22px;
+  width: 40px;
+  height: 40px;
+  border: none;
+  background-color: transparent;
+}
 .breadcrumb-icon {
   margin-right: 5px;
 }
