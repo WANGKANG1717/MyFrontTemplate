@@ -1,17 +1,28 @@
 //统一管理用户相关的接口
 import request from '@/utils/request';
-import type { loginForm, loginResponseData, userResponseData } from './type';
 
-//项目用户相关的请求地址
-enum API {
-  LOGIN_URL = '/user/login',
-  USERINFO_URL = '/user/info',
+const URL_PREFIX = import.meta.env.VITE_PROXY_PREFIX;
+
+// 请求地址
+enum Api {
+  LOGIN_URL = '/admin/acl/index/login',
+  USERINFO_URL = '/admin/acl/index/info',
+  LOGOUT_URL = '/admin/acl/index/logout',
+  MENU_URL = '/admin/acl/index/menu',
 }
 
-//登录接口
-export const reqLogin = (data: loginForm) =>
-  request.post<any, loginResponseData>(API.LOGIN_URL, data);
+// 接口
+export const reqLogin = (data: any) =>
+  request.post<any, any>(URL_PREFIX + Api.LOGIN_URL, data);
 
-//获取用户信息
+// 获取用户信息
 export const reqUserInfo = () =>
-  request.get<any, userResponseData>(API.USERINFO_URL);
+  request.get<any, any>(URL_PREFIX + Api.USERINFO_URL);
+
+// 退出登录
+export const reqLogout = () =>
+  request.get<any, any>(URL_PREFIX + Api.LOGOUT_URL);
+
+// 获取菜单
+export const reqGetMenu = () =>
+  request.get<any, any>(URL_PREFIX + Api.MENU_URL);
