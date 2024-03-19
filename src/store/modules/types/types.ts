@@ -7,4 +7,7 @@ export interface UserState {
   menuRoutes: any[];
   username: string | null;
   avatar: string | null;
+  routes: any[];
+  buttons: any[];
+  roles: any[];
 }
