@@ -7,7 +7,7 @@ export const SET_TOKEN = (token: string) => {
 
 // 获取token
 export const GET_TOKEN = () => {
-  return localStorage.getItem('token');
+  return localStorage.getItem('token') ?? '';
 };
 
 // 移除token
