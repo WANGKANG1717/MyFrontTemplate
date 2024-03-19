@@ -102,8 +102,9 @@ const login = async () => {
 
   try {
     await userStore.userLogin(loginForm);
+    await userStore.getUserInfo();
     let redirect: any = $route.query.redirect;
-    $router.push({ path: redirect || '/' });
+    $router.push({ path: redirect ?? '/' });
     ElNotification({
       type: 'success',
       message: `HI, ${getTime()}好`,
@@ -115,15 +116,6 @@ const login = async () => {
       message: error as string,
     });
   }
-
-  // try {
-  //   await userStore.userReqInfo();
-  // } catch (error) {
-  //   ElNotification({
-  //     type: 'error',
-  //     message: (error as Error).message,
-  //   });
-  // }
 };
 </script>
 
