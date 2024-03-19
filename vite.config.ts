@@ -12,6 +12,10 @@ export default defineConfig(({ command, mode }) => {
   const env = loadEnv(mode, process.cwd());
   console.log('env:', env);
   console.log('VITE_PROXY_PREFIX:', new RegExp('^\\' + env.VITE_PROXY_PREFIX));
+  console.log('VITE_PROXY_PREFIX:', new RegExp('^' + env.VITE_PROXY_PREFIX));
+  console.log('VITE_SERVER_HOST:', env.VITE_SERVER_HOST);
+  // console.log('VITE_SERVER_PORT:', env.VITE_SERVER_PORT);
+  // console.log('target', env.VITE_SERVER_HOST + ':' + env.VITE_SERVER_PORT);
   return {
     plugins: [
       vue(),
@@ -45,8 +49,12 @@ export default defineConfig(({ command, mode }) => {
         [env.VITE_PROXY_PREFIX]: {
           target: env.VITE_SERVER_HOST,
           changeOrigin: true,
-          rewrite: (path) =>
-            path.replace(new RegExp('^\\' + env.VITE_PROXY_PREFIX), ''),
+          rewrite: (path) => path.replace(/^\/api/, ''),
+          bypass(req, res, options: any) {
+            const proxyURL = options.target + options.rewrite(req.url);
+            console.log('proxyURL', proxyURL);
+            res.setHeader('x-req-proxyURL', proxyURL); // 设置响应头可以看到
+          },
         },
       },
     },
