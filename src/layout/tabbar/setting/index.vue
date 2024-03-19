@@ -35,9 +35,9 @@ const layoutSettingStore = useLayoutSettingStore();
 const userStore = useUserStore();
 
 // 退出登录
-const logout = () => {
+const logout = async () => {
   // 三件事 1. 发请求告诉服务器退出登录 2. 清除本地的token 3. 跳转到登录页面
-  userStore.logout();
+  await userStore.logout();
   $router.push({ path: '/login', query: { redirect: $route.path } });
 };
 
