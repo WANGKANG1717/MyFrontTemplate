@@ -1,7 +1,7 @@
 // axios二次封装
 import axios from 'axios';
 import { ElMessage } from 'element-plus';
-import useUserStore from '@/store/modules/user';
+import { GET_TOKEN } from './token';
 //创建axios实例
 const request = axios.create({
   baseURL: import.meta.env.VITE_APP_BASE_API, // 基础路径上会携带/api
@@ -10,9 +10,9 @@ const request = axios.create({
 //请求拦截器
 request.interceptors.request.use((config) => {
   //在发送请求之前做一些处理
-  const userStore = useUserStore();
-  if (userStore.token) {
-    config.headers.token = userStore.token;
+  const token = GET_TOKEN();
+  if (token) {
+    config.headers.token = token;
   }
   return config;
 });
