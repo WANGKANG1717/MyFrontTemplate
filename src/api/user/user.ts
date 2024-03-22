@@ -22,7 +22,7 @@ export const reqUserInfo = () =>
 
 // 退出登录
 export const reqLogout = () =>
-  request.get<any, any>(URL_PREFIX + Api.LOGOUT_URL);
+  request.post<any, any>(URL_PREFIX + Api.LOGOUT_URL);
 
 // 获取菜单
 export const reqGetMenu = () =>
