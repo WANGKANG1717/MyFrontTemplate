@@ -26,6 +26,7 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import { useRouter, useRoute } from 'vue-router';
+import { ElNotification } from 'element-plus';
 import useLayoutSettingStore from '@/store/modules/setting';
 import useUserStore from '@/store/modules/user';
 
@@ -37,7 +38,14 @@ const userStore = useUserStore();
 // 退出登录
 const logout = async () => {
   // 三件事 1. 发请求告诉服务器退出登录 2. 清除本地的token 3. 跳转到登录页面
-  await userStore.logout();
+  try {
+    await userStore.logout();
+  } catch (error) {
+    ElNotification({
+      type: 'error',
+      message: error as string,
+    });
+  }
   $router.push({ path: '/login', query: { redirect: $route.path } });
 };
 

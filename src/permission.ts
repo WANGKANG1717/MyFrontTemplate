@@ -13,7 +13,7 @@ import { GET_TOKEN } from './utils/token';
 NProgress.configure({ showSpinner: false });
 
 // 全局前置守卫
-router.beforeEach((to: any, from: any, next: any) => {
+router.beforeEach(async (to: any, from: any, next: any) => {
   /* 
     to: 想要访问的目标路由
     from: 当前导航正要离开的路由
@@ -54,21 +54,14 @@ router.beforeEach((to: any, from: any, next: any) => {
     } else {
       // 获取用户信息
       try {
-        userStore.getUserInfo().then(
-          (res: any) => {
-            console.log(res);
-          },
-          (err: any) => {
-            console.log(err);
-          },
-        );
+        await userStore.getUserInfo();
         next();
       } catch (error) {
         ElNotification({
           type: 'success',
           message: '获取用户信息失败:' + (error as string),
         });
-        userStore.logout();
+        await userStore.logout();
         next({ path: '/login', query: { redirect: to.path } });
       }
     }

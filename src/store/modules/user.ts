@@ -10,9 +10,9 @@ import { ref } from 'vue';
 */
 const useUserStore = defineStore('User', () => {
   const token = ref(GET_TOKEN()); // 用户登录后的token
-  const menuRoutes = ref(constantRoute); // 菜单路由
   const username = ref(''); // 用户名
   const avatar = ref(''); // 用户头像
+  const menuRoutes = ref(constantRoute); // 菜单路由
   const routes = ref([]); // 动态路由
   const buttons = ref([]); // 按钮权限
   const roles = ref([]); // 角色权限
@@ -43,14 +43,20 @@ const useUserStore = defineStore('User', () => {
     }
   };
   const logout = async () => {
-    await reqLogout();
-    REMOVE_TOKEN();
-    token.value = '';
-    username.value = '';
-    avatar.value = '';
-    routes.value = [];
-    buttons.value = [];
-    roles.value = [];
+    const resutlt = await reqLogout();
+    if (resutlt.code === 200) {
+      REMOVE_TOKEN();
+      token.value = '';
+      username.value = '';
+      avatar.value = '';
+      menuRoutes.value = [];
+      routes.value = [];
+      buttons.value = [];
+      roles.value = [];
+      return 'logout success';
+    } else {
+      return Promise.reject(resutlt.message);
+    }
   };
 
   return {
