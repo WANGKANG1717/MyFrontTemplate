@@ -41,6 +41,7 @@ const useUserStore = defineStore('User', () => {
       routes.value = result.data.routes;
       buttons.value = result.data.buttons;
       roles.value = result.data.roles;
+      menuRoutes.value = constantRoute;
       return 'ok';
     } else {
       // return Promise.reject(result.data.message);

@@ -38,41 +38,42 @@ router.beforeEach(async (to: any, from: any, next: any) => {
       });
       next({ path: '/login', query: { redirect: to.path } });
     }
-    return;
-  }
-  // 用户已登录
-  if (to.path === '/login') {
-    ElNotification({
-      type: 'error',
-      message: '您已登录，请不要重复登录',
-    });
-    next({ path: '/' });
   } else {
-    // 校验用户信息是否存在
-    if (username) {
-      next();
+    // 用户已登录
+    if (to.path === '/login') {
+      ElNotification({
+        type: 'error',
+        message: '您已登录，请不要重复登录',
+      });
+      next({ path: '/' });
     } else {
-      // 获取用户信息
-      try {
-        await userStore.getUserInfo();
+      // 校验用户信息是否存在
+      if (username) {
         next();
-      } catch (error) {
-        ElNotification({
-          type: 'success',
-          message: '获取用户信息失败:' + (error as string),
-        });
-        await userStore.logout();
-        next({ path: '/login', query: { redirect: to.path } });
+      } else {
+        // 获取用户信息
+        try {
+          await userStore.getUserInfo();
+          next();
+        } catch (error) {
+          ElNotification({
+            type: 'success',
+            message: '获取用户信息失败:' + (error as string),
+          });
+          await userStore.logout();
+          next({ path: '/login', query: { redirect: to.path } });
+        }
       }
+      // 校验用户是否有访问权限
+      // const hasPermission = userStore.hasPermission(to.meta.roles);
+      // if (hasPermission) {
+      //   next();
+      // } else {
+      //   next({ path: '/404' });
+      // }
     }
-    // 校验用户是否有访问权限
-    // const hasPermission = userStore.hasPermission(to.meta.roles);
-    // if (hasPermission) {
-    //   next();
-    // } else {
-    //   next({ path: '/404' });
-    // }
   }
+  NProgress.end();
 });
 
 // 全局后置守卫
