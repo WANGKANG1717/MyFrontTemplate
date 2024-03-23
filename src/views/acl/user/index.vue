@@ -1,9 +1,324 @@
 <template>
-  <div>
-    <h1>User Management</h1>
-  </div>
+  <el-card style="height: 70px; margin-bottom: 20px">
+    <el-form :inline="true" class="el-form-top">
+      <el-form-item label="用户名：">
+        <el-input
+          placeholder="请输入用户名"
+          v-model="searchName"
+          class="el-form-input"
+        ></el-input>
+      </el-form-item>
+      <el-form-item>
+        <el-button type="primary" @click="search">搜索</el-button>
+        <el-button type="primary" @click="resetForm">重置</el-button>
+      </el-form-item>
+    </el-form>
+  </el-card>
+  <el-card>
+    <el-button type="primary" @click="showAddDrawer()">添加</el-button>
+    <el-button type="danger" @click="deleteUserList">批量删除</el-button>
+    <el-table
+      border
+      style="margin: 10px 0px"
+      :data="userList"
+      @selection-change="handleSelectionChange"
+    >
+      <el-table-column type="selection"></el-table-column>
+      <el-table-column label="#" width="50" type="index"></el-table-column>
+      <el-table-column label="id" align="center" prop="id"></el-table-column>
+      <el-table-column
+        label="用户名"
+        align="center"
+        prop="username"
+        show-overflow-tooltip
+      ></el-table-column>
+      <el-table-column
+        label="昵称"
+        align="center"
+        prop="name"
+        show-overflow-tooltip
+      ></el-table-column>
+      <el-table-column
+        label="用户角色"
+        align="center"
+        prop="roleName"
+        show-overflow-tooltip
+      ></el-table-column>
+      <el-table-column
+        label="创建时间"
+        align="center"
+        prop="createTime"
+        show-overflow-tooltip
+      ></el-table-column>
+      <el-table-column
+        label="更新时间"
+        align="center"
+        prop="updateTime"
+        show-overflow-tooltip
+      ></el-table-column>
+      <el-table-column label="操作" width="300px" align="center">
+        <template #default="{ row }">
+          <el-button
+            type="primary"
+            size="small"
+            icon="User"
+            @click="addRole(row)"
+          >
+            分配角色
+          </el-button>
+          <el-button
+            type="primary"
+            size="small"
+            icon="Edit"
+            @click="showUpdateDrawer(row)"
+          >
+            编辑
+          </el-button>
+          <el-popconfirm
+            :title="`你确定删除 ${row.username} 吗？`"
+            @confirm="deleteuser(row)"
+          >
+            <template #reference>
+              <el-button type="primary" size="small" icon="Delete">
+                删除
+              </el-button>
+            </template>
+          </el-popconfirm>
+        </template>
+      </el-table-column>
+    </el-table>
+    <el-pagination
+      v-model:current-page="pageCurrent"
+      v-model:page-size="pageSize"
+      :page-sizes="[10, 20, 40, 80]"
+      :backgroun="true"
+      layout="total, sizes, prev, pager, next, ->, jumper"
+      :total="pageTotal"
+      @size-change="handleSizeChange"
+      @current-change="handleCurrentChange"
+    ></el-pagination>
+    <!--   添加或者修改用户角色   -->
+    <el-drawer v-model="drawerVisiable1" :title="drawerTitle1">
+      <template #default>
+        <div>
+          <el-form
+            label-width="80px"
+            :model="userForm"
+            :rules="rulesUserForm"
+            ref="userFormRef"
+          >
+            <el-form-item label="用户名" prop="username">
+              <el-input
+                placeholder="请输入用户名字"
+                v-model="userForm.username"
+              ></el-input>
+            </el-form-item>
+            <el-form-item label="昵称" prop="name">
+              <el-input
+                placeholder="请输入用户名称"
+                v-model="userForm.name"
+              ></el-input>
+            </el-form-item>
+            <el-form-item label="用户密码" prop="password" v-if="!userForm.id">
+              <el-input
+                placeholder="请输入用户密码"
+                v-model="userForm.password"
+              ></el-input>
+            </el-form-item>
+          </el-form>
+        </div>
+      </template>
+      <template #footer>
+        <div style="flex: auto">
+          <el-button @click="cancelClick">取消</el-button>
+          <el-button type="primary" @click="saveUser">保存</el-button>
+        </div>
+      </template>
+    </el-drawer>
+    <!--   分配角色   -->
+    <!--    <el-drawer title="分配角色" v-model="drawerVisiable2">-->
+    <!--      <template #default>-->
+    <!--        <el-form label-width="80px">-->
+    <!--          <el-form-item label="用户名：">-->
+    <!--            <el-input v-model="userPrame.name" :disabled="true"></el-input>-->
+    <!--          </el-form-item>-->
+    <!--          <el-form-item label="角色列表">-->
+    <!--            <el-checkbox-->
+    <!--              v-model="checkAll"-->
+    <!--              :indeterminate="inCheckAllChange"-->
+    <!--              @change="handleCheckAllChange"-->
+    <!--            >-->
+    <!--              全选-->
+    <!--            </el-checkbox>-->
+    <!--            <el-checkbox-group v-model="assRole" @change="handleCheckChange">-->
+    <!--              <el-checkbox v-for="city in allRole" :label="city" :key="city">-->
+    <!--                {{ city.roleName }}-->
+    <!--              </el-checkbox>-->
+    <!--            </el-checkbox-group>-->
+    <!--          </el-form-item>-->
+    <!--        </el-form>-->
+    <!--      </template>-->
+    <!--      <template #footer>-->
+    <!--        <div style="flex: auto">-->
+    <!--          <el-button @click="cancelClickRole">取消</el-button>-->
+    <!--          <el-button type="primary" @click="saverole">保存</el-button>-->
+    <!--        </div>-->
+    <!--      </template>-->
+    <!--    </el-drawer>-->
+  </el-card>
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { Ref, ref, onMounted, nextTick } from 'vue';
+import { reqAddOrUpdateUser, reqGetUserList } from '@/api/acl/user';
+import { ElNotification } from 'element-plus';
+import { GetUserListResData, Records, User } from '@/api/acl/user/type.ts';
+import { ResponseData } from '@/api';
+import useUserStore from '@/store/modules/user.ts';
+const addUserTitle = '添加用户';
+const updateUserTitle = '编辑用户';
 
-<style scoped></style>
+onMounted(() => {
+  getUserList();
+});
+
+const searchName = ref('');
+const search = () => {};
+const resetForm = () => {};
+
+const drawerVisiable1 = ref(false);
+const drawerTitle1 = ref('');
+const userForm: Ref<User> = ref({ username: '', name: '', password: '' });
+const userFormRef = ref();
+const validatorUsername = (rule: any, value: any, callBack: any) => {
+  // 用户名字|昵称 至少5位
+  if (value && value.trim().length >= 5) {
+    callBack();
+  } else {
+    callBack(new Error('用户名至少5位'));
+  }
+};
+//表单校验
+const rulesUserForm = {
+  username: [
+    {
+      required: true,
+      trigger: 'blur',
+      validator: validatorUsername,
+    },
+  ],
+  name: [
+    {
+      required: true,
+      message: '请输入用户名称',
+      trigger: 'blur',
+    },
+    {
+      min: 5,
+      max: 10,
+      message: '5-10位长度',
+      trigger: 'blur',
+    },
+  ],
+  password: [
+    {
+      required: true,
+      message: '请输入用户密码',
+      trigger: 'blur',
+    },
+    {
+      pattern: /^[a-zA-Z0-9]{6,}$/,
+      message: '至少6位由数字和26个英文字母',
+      trigger: 'blur',
+    },
+  ],
+};
+
+const showAddDrawer = () => {
+  drawerVisiable1.value = true;
+  drawerTitle1.value = addUserTitle;
+  userForm.value = {};
+  nextTick(() => {
+    userFormRef.value.clearValidate();
+  });
+};
+const refresh = ref(false);
+const showUpdateDrawer = (row: User) => {
+  drawerVisiable1.value = true;
+  drawerTitle1.value = updateUserTitle;
+  userForm.value = JSON.parse(JSON.stringify(row));
+  if (row.username == useUserStore().username) {
+    refresh.value = true;
+  }
+  nextTick(() => {
+    userFormRef.value.clearValidate();
+  });
+};
+const cancelClick = () => {
+  drawerVisiable1.value = false;
+  userForm.value = {};
+};
+const saveUser = async () => {
+  await userFormRef.value.validate();
+  const result: ResponseData = await reqAddOrUpdateUser(userForm.value);
+  console.log(result);
+  console.log(result.code);
+  if (result.code === 200) {
+    ElNotification({
+      type: 'success',
+      message: userForm.value.id ? '更新成功' : '新增成功',
+    });
+    if (!userForm.value.id) pageCurrent.value = 1;
+    // pageCurrent.value = userForm.value.id ? pageCurrent.value : 1;
+    if (refresh.value === true) {
+      refresh.value = false;
+      window.location.reload();
+    }
+    getUserList();
+    drawerVisiable1.value = false;
+  } else {
+    ElNotification({
+      type: 'error',
+      message: userForm.value.id ? '更新失败' : '新增失败',
+    });
+  }
+};
+const deleteUserList = () => {};
+
+const userList: Ref<Records> = ref([]);
+const handleSelectionChange = () => {};
+const deleteuser = (row) => {};
+const addRole = (row) => {};
+
+const pageCurrent = ref(1);
+const pageSize = ref(10);
+const pageTotal = ref(100);
+const getUserList = async () => {
+  const res: GetUserListResData = await reqGetUserList(
+    pageCurrent.value,
+    pageSize.value,
+  );
+  if (res.code == 200) {
+    pageTotal.value = res.data.total;
+    userList.value = res.data.records;
+  }
+};
+
+const handleSizeChange = () => {
+  getUserList();
+};
+const handleCurrentChange = () => {
+  getUserList();
+};
+</script>
+
+<style scoped lang="scss">
+.el-form-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  .el-form-input {
+    width: 250px;
+  }
+}
+</style>

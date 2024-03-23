@@ -1,7 +1,28 @@
 <template>
-  <div>我是404</div>
+  <div class="box">
+    <img
+      src="../../assets/images/error_images/404.png"
+      alt="404"
+      @click="goHome"
+    />
+  </div>
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { useRouter } from 'vue-router';
 
-<style scoped></style>
+const $router = useRouter();
+const goHome = () => {
+  $router.push('/home');
+};
+</script>
+
+<style scoped lang="scss">
+.box {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+</style>

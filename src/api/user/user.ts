@@ -9,7 +9,6 @@ enum Api {
   LOGIN_URL = '/admin/acl/index/login',
   USERINFO_URL = '/admin/acl/index/info',
   LOGOUT_URL = '/admin/acl/index/logout',
-  MENU_URL = '/admin/acl/index/menu',
 }
 
 // 接口
@@ -23,7 +22,3 @@ export const reqUserInfo = () =>
 // 退出登录
 export const reqLogout = () =>
   request.post<any, any>(URL_PREFIX + Api.LOGOUT_URL);
-
-// 获取菜单
-export const reqGetMenu = () =>
-  request.get<any, any>(URL_PREFIX + Api.MENU_URL);

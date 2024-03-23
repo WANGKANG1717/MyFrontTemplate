@@ -113,7 +113,7 @@ const login = async () => {
     console.log(error);
     ElNotification({
       type: 'error',
-      message: error as string,
+      message: '登录失败！',
     });
   }
 };
