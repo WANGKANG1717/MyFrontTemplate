@@ -33,8 +33,8 @@ export const reqGetUserRole = (id: number) =>
     URL_PREFIX + Api.GET_USER_ROLE + '/' + id,
   );
 
-export const reqDeleteRoleList = (data: number[]) =>
-  request.delete(URL_PREFIX + Api.DELETE_ROLE_LIST, { data });
+export const reqDeleteRoleList = (idList: number[]) =>
+  request.delete(URL_PREFIX + Api.DELETE_ROLE_LIST, { data: idList });
 
 export const reqDeleteRole = (id: number) =>
   request.delete(URL_PREFIX + Api.DELETE_ROLE + '/' + id);

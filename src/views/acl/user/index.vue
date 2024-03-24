@@ -218,8 +218,6 @@ import {
 } from '@/api/acl/user/type.ts';
 import { ResponseData } from '@/api';
 import useUserStore from '@/store/modules/user.ts';
-import { reqGetRoleList, reqGetUserRole } from '@/api/acl/role';
-import { ResGetRoleListData } from '@/api/acl/role/type.ts';
 // 固定变量
 const addUserTitle = '添加用户';
 const updateUserTitle = '编辑用户';

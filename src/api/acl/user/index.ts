@@ -47,10 +47,10 @@ export const reqDeleteUser = (id: number) =>
     URL_PREFIX + Api.DELETE_USER + '/' + id,
   );
 
-export const reqDeleteUserList = (data: number[]) =>
+export const reqDeleteUserList = (idList: number[]) =>
   request.delete<any, ResDeleteUserListData>(
     URL_PREFIX + Api.DELETE_USER_LIST,
-    { data },
+    { data: idList },
   );
 export const reqGetUserRoleList = (id: number) =>
   request.get<any, ResGetUserRoleListData>(
