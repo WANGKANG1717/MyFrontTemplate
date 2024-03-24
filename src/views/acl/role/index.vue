@@ -71,7 +71,7 @@
               type="primary"
               size="small"
               icon="User"
-              @click="addAuth(row)"
+              @click="setPermission(row)"
             >
               分配权限
             </el-button>
@@ -112,10 +112,10 @@
             <el-form
               label-width="80px"
               :model="roleForm"
-              :rules="rulesRoleForm"
+              :rules="roleFormRules"
               ref="roleFormRef"
             >
-              <el-form-item label="ID" prop="id" v-if="roleForm.id">
+              <el-form-item label="ID" v-if="roleForm.id">
                 <el-input v-model="roleForm.id" :disabled="true"></el-input>
               </el-form-item>
               <el-form-item label="角色名" prop="roleName">
@@ -134,17 +134,38 @@
           </div>
         </template>
       </el-drawer>
-      <el-drawer title="分配权限" v-model="drawerVisible2"></el-drawer>
+      <el-drawer title="分配权限" v-model="drawerVisible2">
+        <template #default>
+          <el-tree
+            ref="permissionTree"
+            :data="permissionData"
+            :props="permissionDefaultProps"
+            show-checkbox
+            node-key="id"
+            default-expand-all
+            :default-checked-keys="permissionCheckedKeys"
+          />
+        </template>
+        <template #footer>
+          <div style="flex: auto">
+            <el-button @click="cancelPermission">取消</el-button>
+            <el-button type="primary" @click="confirmPermission">
+              确定
+            </el-button>
+          </div>
+        </template>
+      </el-drawer>
     </el-card>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, Ref } from 'vue';
+import { ref, onMounted, Ref, nextTick } from 'vue';
 import {
   reqAddOrUpdateRole,
   reqDeleteRole,
   reqDeleteRoleList,
+  reqGetRoleInfo,
   reqGetRoleList,
 } from '@/api/acl/role';
 import { ElNotification } from 'element-plus';
@@ -173,7 +194,29 @@ const drawerVisible1 = ref(false);
 const drawerVisible2 = ref(false);
 // 添加和编辑角色相关
 const roleForm: Ref<ReqAddOrUpdateRoleData> = ref({});
-const rulesRoleForm = ref({});
+const roleFormRules = {
+  roleName: [
+    {
+      required: true,
+      message: '请输入用户名称',
+      trigger: 'blur',
+    },
+  ],
+  remark: [
+    {
+      required: true,
+      trigger: blur,
+      message: '请填写评论',
+    },
+  ],
+};
+const roleFormRef = ref();
+// 权限树相关
+const permissionTree = ref();
+const permissionData = ref({});
+const permissionDefaultProps = ref({ children: 'children', label: 'label' });
+const permissionCheckedKeys = ref({});
+
 const search = () => {
   getRoleList();
 };
@@ -185,11 +228,19 @@ const addRole = () => {
   roleForm.value = { remark: '', roleName: '' };
   drawerTitle1.value = '添加角色';
   drawerVisible1.value = true;
+  nextTick(() => {
+    roleFormRef.value.clearValidate();
+  });
 };
 const cancelClickRole = () => {
   drawerVisible1.value = false;
 };
 const saveRole = async () => {
+  try {
+    await roleFormRef.value.validate();
+  } catch {
+    return;
+  }
   const result: ResAddOrUpdateRoleData = await reqAddOrUpdateRole(
     roleForm.value,
   );
@@ -226,11 +277,24 @@ const deleteRoleList = async () => {
   pageCurrent.value = 1;
   await getRoleList();
 };
-const addAuth = (row) => {};
-const editRole = (row) => {
-  roleForm.value = JSON.parse(JSON.stringify(row));
-  drawerTitle1.value = '编辑角色';
-  drawerVisible1.value = true;
+const setPermission = (row) => {
+  drawerVisible2.value = true;
+};
+const editRole = async (row) => {
+  const result = await reqGetRoleInfo(row.id);
+  if (result.code === 200) {
+    roleForm.value = result.data;
+    drawerTitle1.value = '编辑角色';
+    drawerVisible1.value = true;
+    nextTick(() => {
+      roleFormRef.value.clearValidate();
+    });
+  } else {
+    ElNotification({
+      type: 'error',
+      message: '获取角色信息失败！',
+    });
+  }
 };
 const deleteRole = async (row) => {
   const result: ResponseData = await reqDeleteRole(row.id);
@@ -276,6 +340,8 @@ const handleSizeChange = () => {
 const handleCurrentChange = () => {
   getRoleList();
 };
+const cancelPermission = () => {};
+const confirmPermission = () => {};
 </script>
 
 <style scoped lang="scss">

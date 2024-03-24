@@ -7,6 +7,7 @@ import {
   User,
   ResGetUserRoleListData,
   ReqAssignUserRoleListData,
+  ReqGetUserInfoData,
 } from '@/api/acl/user/type.ts';
 import { ResponseData } from '@/api';
 
@@ -64,4 +65,6 @@ export const reqAssignUserRoleList = (data: ReqAssignUserRoleListData) =>
   request.post<any, ResponseData>(URL_PREFIX + Api.ASSIGN_USER_ROLE_LIST, data);
 
 export const reqGetUserInfo = (id: number) =>
-  request.get<any, User>(URL_PREFIX + Api.GET_USER_INFO + '/' + id);
+  request.get<any, ReqGetUserInfoData>(
+    URL_PREFIX + Api.GET_USER_INFO + '/' + id,
+  );

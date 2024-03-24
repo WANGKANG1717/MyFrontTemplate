@@ -12,7 +12,7 @@ const URL_PREFIX = import.meta.env.VITE_PROXY_PREFIX;
 
 enum Api {
   GET_ROLE_LIST = '/admin/acl/role', // /{page}/{limit}
-  GET_USER_ROLE = '/admin/acl/role/get', // /{id}
+  GET_ROLE_INFO = '/admin/acl/role/get', // /{id}
   DELETE_ROLE_LIST = '/admin/acl/role/batchRemove',
   DELETE_ROLE = '/admin/acl/role/remove', // /{id}
   ADD_ROLE = '/admin/acl/role/save',
@@ -31,9 +31,9 @@ export const reqGetRoleList = (
     },
   );
 
-export const reqGetUserRole = (id: number) =>
+export const reqGetRoleInfo = (id: number) =>
   request.get<any, ResGetUserRoleData>(
-    URL_PREFIX + Api.GET_USER_ROLE + '/' + id,
+    URL_PREFIX + Api.GET_ROLE_INFO + '/' + id,
   );
 
 export const reqDeleteRoleList = (idList: number[]) =>
