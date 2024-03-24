@@ -1,193 +1,199 @@
 <template>
-  <el-card style="height: 70px; margin-bottom: 20px">
-    <el-form :inline="true" class="el-form-top">
-      <div>
-        <el-form-item label="用户名：">
-          <el-input
-            placeholder="请输入用户名"
-            v-model="searchParams.username"
-            class="el-form-input"
-          ></el-input>
-        </el-form-item>
-        <el-form-item label="用户昵称：">
-          <el-input
-            placeholder="请输入用户名"
-            v-model="searchParams.name"
-            class="el-form-input"
-          ></el-input>
-        </el-form-item>
-      </div>
-      <el-form-item>
-        <el-button type="primary" @click="search">搜索</el-button>
-        <el-button type="primary" @click="resetForm">重置</el-button>
-      </el-form-item>
-    </el-form>
-  </el-card>
-  <el-card>
-    <el-button type="primary" @click="showAddDrawer()">添加</el-button>
-    <el-button type="danger" @click="deleteUserList">批量删除</el-button>
-    <el-table
-      border
-      style="margin: 10px 0px"
-      :data="userList"
-      @selection-change="handleSelectionChange"
-      ref="userTableRef"
-    >
-      <el-table-column type="selection"></el-table-column>
-      <el-table-column label="#" width="50" type="index"></el-table-column>
-      <el-table-column label="id" align="center" prop="id"></el-table-column>
-      <el-table-column
-        label="用户名"
-        align="center"
-        prop="username"
-        show-overflow-tooltip
-      ></el-table-column>
-      <el-table-column
-        label="昵称"
-        align="center"
-        prop="name"
-        show-overflow-tooltip
-      ></el-table-column>
-      <el-table-column
-        label="用户角色"
-        align="center"
-        prop="roleName"
-        show-overflow-tooltip
-      ></el-table-column>
-      <el-table-column
-        label="创建时间"
-        align="center"
-        prop="createTime"
-        show-overflow-tooltip
-      ></el-table-column>
-      <el-table-column
-        label="更新时间"
-        align="center"
-        prop="updateTime"
-        show-overflow-tooltip
-      ></el-table-column>
-      <el-table-column label="操作" width="300px" align="center">
-        <template #default="{ row }">
-          <el-button
-            type="primary"
-            size="small"
-            icon="User"
-            @click="setRole(row)"
-          >
-            分配角色
-          </el-button>
-          <el-button
-            type="primary"
-            size="small"
-            icon="Edit"
-            @click="showUpdateDrawer(row)"
-          >
-            编辑
-          </el-button>
-          <el-popconfirm
-            :title="`你确定删除 ${row.username} 吗？`"
-            @confirm="deleteuser(row)"
-          >
-            <template #reference>
-              <el-button type="primary" size="small" icon="Delete">
-                删除
-              </el-button>
-            </template>
-          </el-popconfirm>
-        </template>
-      </el-table-column>
-    </el-table>
-    <el-pagination
-      v-model:current-page="pageCurrent"
-      v-model:page-size="pageSize"
-      :page-sizes="[10, 20, 40, 80]"
-      :backgroun="true"
-      layout="total, sizes, prev, pager, next, ->, jumper"
-      :total="pageTotal"
-      @size-change="handleSizeChange"
-      @current-change="handleCurrentChange"
-    ></el-pagination>
-    <!--   添加或者修改用户角色   -->
-    <el-drawer v-model="drawerVisiable1" :title="drawerTitle1">
-      <template #default>
+  <div>
+    <el-card style="height: 70px; margin-bottom: 20px">
+      <el-form :inline="true" class="el-form-top">
         <div>
-          <el-form
-            label-width="80px"
-            :model="userForm"
-            :rules="rulesUserForm"
-            ref="userFormRef"
-          >
-            <el-form-item label="用户名" prop="username">
-              <el-input
-                placeholder="请输入用户名字"
-                v-model="userForm.username"
-              ></el-input>
-            </el-form-item>
-            <el-form-item label="昵称" prop="name">
-              <el-input
-                placeholder="请输入用户名称"
-                v-model="userForm.name"
-              ></el-input>
-            </el-form-item>
-            <el-form-item label="用户密码" prop="password" v-if="!userForm.id">
-              <el-input
-                placeholder="请输入用户密码"
-                v-model="userForm.password"
-              ></el-input>
-            </el-form-item>
-          </el-form>
-        </div>
-      </template>
-      <template #footer>
-        <div style="flex: auto">
-          <el-button @click="cancelClick">取消</el-button>
-          <el-button type="primary" @click="saveUser">保存</el-button>
-        </div>
-      </template>
-    </el-drawer>
-    <!--    分配角色   -->
-    <el-drawer title="分配角色" v-model="drawerVisiable2">
-      <template #default>
-        <el-form label-width="80px">
           <el-form-item label="用户名：">
             <el-input
-              v-model="addRoleUser.username"
-              :disabled="true"
+              placeholder="请输入用户名"
+              v-model="searchParams.username"
+              class="el-form-input"
             ></el-input>
           </el-form-item>
-          <el-form-item label="角色列表">
-            <el-checkbox
-              v-model="checkAllRole"
-              :indeterminate="isIndeterminateRole"
-              @change="handleCheckAllRoleChange"
-              style="margin-right: 100%"
-            >
-              全选
-            </el-checkbox>
-            <el-checkbox-group
-              v-model="checkedRole"
-              @change="handleCheckedRoleChange"
-            >
-              <el-checkbox
-                v-for="(role, index) in allRole"
-                :label="role"
-                :key="index"
-                :value="role"
-              >
-                {{ role.roleName }}
-              </el-checkbox>
-            </el-checkbox-group>
+          <el-form-item label="用户昵称：">
+            <el-input
+              placeholder="请输入用户名"
+              v-model="searchParams.name"
+              class="el-form-input"
+            ></el-input>
           </el-form-item>
-        </el-form>
-      </template>
-      <template #footer>
-        <div style="flex: auto">
-          <el-button @click="cancelClickRole">取消</el-button>
-          <el-button type="primary" @click="saveRole">保存</el-button>
         </div>
-      </template>
-    </el-drawer>
-  </el-card>
+        <el-form-item>
+          <el-button type="primary" @click="search">搜索</el-button>
+          <el-button type="primary" @click="resetForm">重置</el-button>
+        </el-form-item>
+      </el-form>
+    </el-card>
+    <el-card>
+      <el-button type="primary" @click="showAddDrawer()">添加</el-button>
+      <el-button type="danger" @click="deleteUserList">批量删除</el-button>
+      <el-table
+        border
+        style="margin: 10px 0px"
+        :data="userList"
+        @selection-change="handleSelectionChange"
+        ref="userTableRef"
+      >
+        <el-table-column type="selection"></el-table-column>
+        <el-table-column label="#" width="50" type="index"></el-table-column>
+        <el-table-column label="id" align="center" prop="id"></el-table-column>
+        <el-table-column
+          label="用户名"
+          align="center"
+          prop="username"
+          show-overflow-tooltip
+        ></el-table-column>
+        <el-table-column
+          label="昵称"
+          align="center"
+          prop="name"
+          show-overflow-tooltip
+        ></el-table-column>
+        <el-table-column
+          label="用户角色"
+          align="center"
+          prop="roleName"
+          show-overflow-tooltip
+        ></el-table-column>
+        <el-table-column
+          label="创建时间"
+          align="center"
+          prop="createTime"
+          show-overflow-tooltip
+        ></el-table-column>
+        <el-table-column
+          label="更新时间"
+          align="center"
+          prop="updateTime"
+          show-overflow-tooltip
+        ></el-table-column>
+        <el-table-column label="操作" width="300px" align="center">
+          <template #default="{ row }">
+            <el-button
+              type="primary"
+              size="small"
+              icon="User"
+              @click="setRole(row)"
+            >
+              分配角色
+            </el-button>
+            <el-button
+              type="primary"
+              size="small"
+              icon="Edit"
+              @click="showUpdateDrawer(row)"
+            >
+              编辑
+            </el-button>
+            <el-popconfirm
+              :title="`你确定删除 ${row.username} 吗？`"
+              @confirm="deleteuser(row)"
+            >
+              <template #reference>
+                <el-button type="primary" size="small" icon="Delete">
+                  删除
+                </el-button>
+              </template>
+            </el-popconfirm>
+          </template>
+        </el-table-column>
+      </el-table>
+      <el-pagination
+        v-model:current-page="pageCurrent"
+        v-model:page-size="pageSize"
+        :page-sizes="[10, 20, 40, 80]"
+        :backgroun="true"
+        layout="total, sizes, prev, pager, next, ->, jumper"
+        :total="pageTotal"
+        @size-change="handleSizeChange"
+        @current-change="handleCurrentChange"
+      ></el-pagination>
+      <!--   添加或者修改用户角色   -->
+      <el-drawer v-model="drawerVisiable1" :title="drawerTitle1">
+        <template #default>
+          <div>
+            <el-form
+              label-width="80px"
+              :model="userForm"
+              :rules="rulesUserForm"
+              ref="userFormRef"
+            >
+              <el-form-item label="用户名" prop="username">
+                <el-input
+                  placeholder="请输入用户名字"
+                  v-model="userForm.username"
+                ></el-input>
+              </el-form-item>
+              <el-form-item label="昵称" prop="name">
+                <el-input
+                  placeholder="请输入用户名称"
+                  v-model="userForm.name"
+                ></el-input>
+              </el-form-item>
+              <el-form-item
+                label="用户密码"
+                prop="password"
+                v-if="!userForm.id"
+              >
+                <el-input
+                  placeholder="请输入用户密码"
+                  v-model="userForm.password"
+                ></el-input>
+              </el-form-item>
+            </el-form>
+          </div>
+        </template>
+        <template #footer>
+          <div style="flex: auto">
+            <el-button @click="cancelClick">取消</el-button>
+            <el-button type="primary" @click="saveUser">保存</el-button>
+          </div>
+        </template>
+      </el-drawer>
+      <!--    分配角色   -->
+      <el-drawer title="分配角色" v-model="drawerVisiable2">
+        <template #default>
+          <el-form label-width="80px">
+            <el-form-item label="用户名：">
+              <el-input
+                v-model="addRoleUser.username"
+                :disabled="true"
+              ></el-input>
+            </el-form-item>
+            <el-form-item label="角色列表">
+              <el-checkbox
+                v-model="checkAllRole"
+                :indeterminate="isIndeterminateRole"
+                @change="handleCheckAllRoleChange"
+                style="margin-right: 100%"
+              >
+                全选
+              </el-checkbox>
+              <el-checkbox-group
+                v-model="checkedRole"
+                @change="handleCheckedRoleChange"
+              >
+                <el-checkbox
+                  v-for="(role, index) in allRole"
+                  :label="role"
+                  :key="index"
+                  :value="role"
+                >
+                  {{ role.roleName }}
+                </el-checkbox>
+              </el-checkbox-group>
+            </el-form-item>
+          </el-form>
+        </template>
+        <template #footer>
+          <div style="flex: auto">
+            <el-button @click="cancelClickRole">取消</el-button>
+            <el-button type="primary" @click="saveRole">保存</el-button>
+          </div>
+        </template>
+      </el-drawer>
+    </el-card>
+  </div>
 </template>
 
 <script setup lang="ts">
