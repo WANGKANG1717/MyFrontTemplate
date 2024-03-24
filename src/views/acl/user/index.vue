@@ -1,6 +1,6 @@
 <template>
   <div>
-    <el-card style="height: 70px; margin-bottom: 20px">
+    <el-card class="el-card-top">
       <el-form :inline="true" class="el-form-top">
         <div>
           <el-form-item label="用户名：">
@@ -19,14 +19,22 @@
           </el-form-item>
         </div>
         <el-form-item>
-          <el-button type="primary" @click="search">搜索</el-button>
-          <el-button type="primary" @click="resetForm">重置</el-button>
+          <el-button type="primary" @click="search" icon="Search">
+            搜索
+          </el-button>
+          <el-button type="primary" @click="resetForm" icon="Refresh">
+            重置
+          </el-button>
         </el-form-item>
       </el-form>
     </el-card>
     <el-card>
-      <el-button type="primary" @click="showAddDrawer()">添加</el-button>
-      <el-button type="danger" @click="deleteUserList">批量删除</el-button>
+      <el-button type="primary" @click="showAddDrawer()" icon="Plus">
+        添加
+      </el-button>
+      <el-button type="danger" @click="deleteUserList" icon="Delete">
+        批量删除
+      </el-button>
       <el-table
         border
         style="margin: 10px 0px"
@@ -68,7 +76,7 @@
           prop="updateTime"
           show-overflow-tooltip
         ></el-table-column>
-        <el-table-column label="操作" width="300px" align="center">
+        <el-table-column label="操作" width="270px" align="center">
           <template #default="{ row }">
             <el-button
               type="primary"
@@ -91,7 +99,7 @@
               @confirm="deleteuser(row)"
             >
               <template #reference>
-                <el-button type="primary" size="small" icon="Delete">
+                <el-button type="danger" size="small" icon="Delete">
                   删除
                 </el-button>
               </template>
@@ -102,7 +110,7 @@
       <el-pagination
         v-model:current-page="pageCurrent"
         v-model:page-size="pageSize"
-        :page-sizes="[10, 20, 40, 80]"
+        :page-sizes="[5, 10, 20, 40]"
         :backgroun="true"
         layout="total, sizes, prev, pager, next, ->, jumper"
         :total="pageTotal"
@@ -468,13 +476,17 @@ const saveRole = async () => {
 </script>
 
 <style scoped lang="scss">
-.el-form-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+.el-card-top {
+  height: 70px;
+  margin-bottom: 20px;
+  .el-form-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 
-  .el-form-input {
-    width: 250px;
+    .el-form-input {
+      width: 250px;
+    }
   }
 }
 </style>
