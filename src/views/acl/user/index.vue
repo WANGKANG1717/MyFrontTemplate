@@ -200,19 +200,21 @@ import {
 } from '@/api/acl/user';
 import { ElNotification } from 'element-plus';
 import {
-  DeleteUserListResData,
-  GetUserListReqData,
-  GetUserListResData,
+  ResDeleteUserListData,
+  ReqGetUserListData,
+  ResGetUserListData,
   Records,
   User,
 } from '@/api/acl/user/type.ts';
 import { ResponseData } from '@/api';
 import useUserStore from '@/store/modules/user.ts';
+import { reqGetRoleList, reqGetUserRole } from '@/api/acl/role';
+import { ResGetRoleListData } from '@/api/acl/role/type.ts';
 // 固定变量
 const addUserTitle = '添加用户';
 const updateUserTitle = '编辑用户';
 // 搜索
-const searchParams: Ref<GetUserListReqData> = ref({ username: '', name: '' });
+const searchParams: Ref<ReqGetUserListData> = ref({ username: '', name: '' });
 // 表格数据
 const userList: Ref<Records> = ref([]);
 const userTableRef = ref();
@@ -311,6 +313,8 @@ const showUpdateDrawer = (row: User) => {
   userForm.value = JSON.parse(JSON.stringify(row));
   if (row.username == useUserStore().username) {
     refresh.value = true;
+  } else {
+    refresh.value = false;
   }
   nextTick(() => {
     userFormRef.value.clearValidate();
@@ -333,7 +337,6 @@ const saveUser = async () => {
     if (!userForm.value.id) pageCurrent.value = 1;
     // pageCurrent.value = userForm.value.id ? pageCurrent.value : 1;
     if (refresh.value === true) {
-      refresh.value = false;
       window.location.reload();
     }
     getUserList();
@@ -348,7 +351,7 @@ const saveUser = async () => {
 
 const handleSelectionChange = () => {};
 const deleteuser = async (row) => {
-  const result: DeleteUserListResData = await reqDeleteUser(row.id);
+  const result: ResDeleteUserListData = await reqDeleteUser(row.id);
   if (result.code === 200) {
     ElNotification({
       type: 'success',
@@ -367,7 +370,7 @@ const deleteuser = async (row) => {
 };
 const deleteUserList = async () => {
   const idList = userTableRef.value.getSelectionRows().map((item) => item.id);
-  const result: DeleteUserListResData = await reqDeleteUserList(idList);
+  const result: ResDeleteUserListData = await reqDeleteUserList(idList);
   if (result.code === 200) {
     ElNotification({
       type: 'success',
@@ -383,7 +386,7 @@ const deleteUserList = async () => {
   getUserList();
 };
 const getUserList = async () => {
-  const res: GetUserListResData = await reqGetUserList(
+  const res: ResGetUserListData = await reqGetUserList(
     pageCurrent.value,
     pageSize.value,
     searchParams.value,
@@ -394,9 +397,22 @@ const getUserList = async () => {
   }
 };
 
-const setRole = (row) => {
+const setRole = async (row) => {
   addRoleUser.value = JSON.parse(JSON.stringify(row));
-  drawerVisiable2.value = true;
+  const result: ResGetRoleListData = await reqGetRoleList(1, -1, {
+    roleName: '',
+  });
+  const result2 = await reqGetUserRole(row.id);
+  if (result.code === 200 && result2.code === 200) {
+    allRole.value = result.data.records;
+    checkedRole.value = [result2.data];
+    drawerVisiable2.value = true;
+  } else {
+    ElNotification({
+      type: 'error',
+      message: '获取角色信息列表失败',
+    });
+  }
 };
 
 const cancelClickRole = () => {
