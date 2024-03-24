@@ -5,7 +5,10 @@ import {
   ReqGetUserListData,
   ResGetUserListData,
   User,
+  ResGetUserRoleListData,
+  ReqAssignUserRoleListData,
 } from '@/api/acl/user/type.ts';
+import { ResponseData } from '@/api';
 
 const URL_PREFIX = import.meta.env.VITE_PROXY_PREFIX;
 
@@ -50,10 +53,15 @@ export const reqDeleteUserList = (data: number[]) =>
     { data },
   );
 export const reqGetUserRoleList = (id: number) =>
-  request.get<any, any>(URL_PREFIX + Api.GET_USER_ROLE_LIST + '/' + id);
+  request.get<any, ResGetUserRoleListData>(
+    URL_PREFIX + Api.GET_USER_ROLE_LIST + '/' + id,
+  );
 
 export const reqAssignUserRole = (params: ReqAssignUserRoleData) =>
   request.post<any, any>(URL_PREFIX + Api.ASSIGN_USER_ROLE, { params });
 
-export const reqAssignUserRoleList = (data: any) =>
-  request.post<any, any>(URL_PREFIX + Api.ASSIGN_USER_ROLE_LIST, data);
+export const reqAssignUserRoleList = (data: ReqAssignUserRoleListData) =>
+  request.post<any, ResponseData>(URL_PREFIX + Api.ASSIGN_USER_ROLE_LIST, data);
+
+export const reqGetUserInfo = (id: number) =>
+  request.get<any, User>(URL_PREFIX + Api.GET_USER_INFO + '/' + id);

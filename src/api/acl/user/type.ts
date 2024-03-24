@@ -1,4 +1,6 @@
 import { ResponseData } from '@/api';
+import { Role } from '@/api/acl/role/type.ts';
+
 export interface ReqGetUserListData {
   username: string;
   name: string;
@@ -30,7 +32,22 @@ export interface ResGetUserListData extends ResponseData {
 export interface ResDeleteUserListData extends ResponseData {
   data: string;
 }
+
 export interface ReqAssignUserRoleData {
   adminId: number;
   roleId: number;
+}
+
+export interface UserRoleListData {
+  allRolesList: Role[];
+  assignRoles: Role[];
+}
+
+export interface ResGetUserRoleListData extends ResponseData {
+  data: UserRoleListData;
+}
+
+export interface ReqAssignUserRoleListData {
+  roleIdList: number[];
+  userId: number;
 }

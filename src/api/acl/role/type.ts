@@ -33,5 +33,3 @@ export interface ResGetRoleListData extends ResponseData {
 export interface ResGetUserRoleData extends ResponseData {
   data: Role;
 }
-
-export interface ReqAssignUserRoleListData {}

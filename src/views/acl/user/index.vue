@@ -194,9 +194,11 @@
 import { Ref, ref, onMounted, nextTick } from 'vue';
 import {
   reqAddOrUpdateUser,
+  reqAssignUserRoleList,
   reqDeleteUser,
   reqDeleteUserList,
   reqGetUserList,
+  reqGetUserRoleList,
 } from '@/api/acl/user';
 import { ElNotification } from 'element-plus';
 import {
@@ -205,6 +207,8 @@ import {
   ResGetUserListData,
   Records,
   User,
+  ResGetUserRoleListData,
+  ReqAssignUserRoleListData,
 } from '@/api/acl/user/type.ts';
 import { ResponseData } from '@/api';
 import useUserStore from '@/store/modules/user.ts';
@@ -231,18 +235,15 @@ const pageSize = ref(10);
 const pageTotal = ref(100);
 // 分配角色相关
 const drawerVisiable2 = ref(false);
-const addRoleUser = ref({ username: '' });
-const allRole = ref([
-  { roleName: '1' },
-  { roleName: '2' },
-  { roleName: '3' },
-  { roleName: '4' },
-  { roleName: '5' },
-  { roleName: '6' },
-]);
+const addRoleUser = ref({ username: '', id: -1 });
+const allRole = ref([]);
 const checkedRole = ref([]);
 const checkAllRole = ref(false);
 const isIndeterminateRole = ref(false);
+
+onMounted(() => {
+  getUserList();
+});
 
 const validatorUsername = (rule: any, value: any, callBack: any) => {
   // 用户名字|昵称 至少5位
@@ -397,15 +398,19 @@ const getUserList = async () => {
   }
 };
 
+const handleSizeChange = () => {
+  getUserList();
+};
+const handleCurrentChange = () => {
+  getUserList();
+};
+
 const setRole = async (row) => {
   addRoleUser.value = JSON.parse(JSON.stringify(row));
-  const result: ResGetRoleListData = await reqGetRoleList(1, -1, {
-    roleName: '',
-  });
-  const result2 = await reqGetUserRole(row.id);
-  if (result.code === 200 && result2.code === 200) {
-    allRole.value = result.data.records;
-    checkedRole.value = [result2.data];
+  const result: ResGetUserRoleListData = await reqGetUserRoleList(row.id);
+  if (result.code === 200) {
+    allRole.value = result.data.allRolesList;
+    checkedRole.value = result.data.assignRoles;
     drawerVisiable2.value = true;
   } else {
     ElNotification({
@@ -418,9 +423,6 @@ const setRole = async (row) => {
 const cancelClickRole = () => {
   drawerVisiable2.value = false;
 };
-const saveRole = () => {};
-const handleCheckRoleChange = () => {};
-const isIndeterminateRolev = () => {};
 const handleCheckAllRoleChange = (val: boolean) => {
   checkedRole.value = val ? allRole.value : [];
   isIndeterminateRole.value = false;
@@ -433,15 +435,27 @@ const handleCheckedRoleChange = (value: any[]) => {
     checkedCount > 0 && checkedCount < allRole.value.length;
 };
 
-onMounted(() => {
-  getUserList();
-});
-
-const handleSizeChange = () => {
-  getUserList();
-};
-const handleCurrentChange = () => {
-  getUserList();
+const saveRole = async () => {
+  const roleIdList: number[] = checkedRole.value.map((item) => item.id);
+  const userId: number = addRoleUser.value.id;
+  const data = {
+    roleIdList: roleIdList,
+    userId: userId,
+  };
+  const result: ResponseData = await reqAssignUserRoleList(data);
+  if (result.code === 200) {
+    ElNotification({
+      type: 'success',
+      message: '分配角色成功！',
+    });
+    getUserList();
+    drawerVisiable2.value = false;
+  } else {
+    ElNotification({
+      type: 'error',
+      message: '分配角色失败！',
+    });
+  }
 };
 </script>
 
