@@ -5,19 +5,15 @@ export interface ReqGetRoleListData {
 }
 
 export interface Role {
-  createTime: string;
-  id: number;
+  createTime?: string;
+  id?: number;
   remark: string;
   roleName: string;
-  updateTime: string;
+  updateTime?: string;
 }
 
-export interface Records {
+export interface RoleRecords {
   records: Role[];
-}
-
-export interface ResGetRoleListData extends ResponseData {
-  data: Records;
   total: number;
   size: number;
   current: number;
@@ -30,6 +26,16 @@ export interface ResGetRoleListData extends ResponseData {
   pages: number;
 }
 
+export interface ResGetRoleListData extends ResponseData {
+  data: RoleRecords;
+}
+
 export interface ResGetUserRoleData extends ResponseData {
   data: Role;
+}
+
+export interface reqAddOrUpdateRoleData {
+  id?: number;
+  remark: string;
+  roleName: string;
 }
