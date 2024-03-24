@@ -205,7 +205,7 @@ const roleFormRules = {
   remark: [
     {
       required: true,
-      trigger: blur,
+      trigger: 'blur',
       message: '请填写评论',
     },
   ],
@@ -215,7 +215,7 @@ const roleFormRef = ref();
 const permissionTree = ref();
 const permissionData = ref({});
 const permissionDefaultProps = ref({ children: 'children', label: 'label' });
-const permissionCheckedKeys = ref({});
+const permissionCheckedKeys = ref([]);
 
 const search = () => {
   getRoleList();
@@ -286,7 +286,7 @@ const editRole = async (row) => {
     roleForm.value = result.data;
     drawerTitle1.value = '编辑角色';
     drawerVisible1.value = true;
-    nextTick(() => {
+    await nextTick(() => {
       roleFormRef.value.clearValidate();
     });
   } else {

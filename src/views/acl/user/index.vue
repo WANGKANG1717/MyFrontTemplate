@@ -325,7 +325,7 @@ const showUpdateDrawer = async (row) => {
     drawerTitle1.value = '编辑用户';
     userForm.value = result.data;
     refresh.value = row.username == useUserStore().username;
-    nextTick(() => {
+    await nextTick(() => {
       userFormRef.value.clearValidate();
     });
   } else {
