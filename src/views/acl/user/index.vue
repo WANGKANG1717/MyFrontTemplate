@@ -41,7 +41,7 @@
         :data="userList"
         @selection-change="handleSelectionChange"
         ref="userTableRef"
-        v-loading="lodingTable"
+        v-loading="loadingTable"
       >
         <el-table-column type="selection"></el-table-column>
         <el-table-column label="#" width="50" type="index"></el-table-column>
@@ -118,7 +118,7 @@
         @current-change="handleCurrentChange"
       ></el-pagination>
       <!--   添加或者修改用户角色   -->
-      <el-drawer v-model="drawerVisiable1" :title="drawerTitle1">
+      <el-drawer v-model="drawerVisible1" :title="drawerTitle1">
         <template #default>
           <div>
             <el-form
@@ -160,7 +160,7 @@
         </template>
       </el-drawer>
       <!--    分配角色   -->
-      <el-drawer title="分配角色" v-model="drawerVisiable2">
+      <el-drawer title="分配角色" v-model="drawerVisible2">
         <template #default>
           <el-form label-width="80px">
             <el-form-item label="用户名：">
@@ -234,10 +234,10 @@ const searchParams: Ref<ReqGetUserListData> = ref({ username: '', name: '' });
 // 表格数据
 const userList: Ref<Records> = ref([]);
 const userTableRef = ref();
-const lodingTable = ref(false);
+const loadingTable = ref(false);
 // 抽屉相关
 const refresh = ref(false);
-const drawerVisiable1 = ref(false);
+const drawerVisible1 = ref(false);
 const drawerTitle1 = ref('');
 // 添加、更新、删除用户相关
 const userForm: Ref<User> = ref({ username: '', name: '', password: '' });
@@ -247,7 +247,7 @@ const pageCurrent = ref(1);
 const pageSize = ref(10);
 const pageTotal = ref(100);
 // 分配角色相关
-const drawerVisiable2 = ref(false);
+const drawerVisible2 = ref(false);
 const addRoleUser = ref({ username: '', id: -1 });
 const allRole = ref([]);
 const checkedRole = ref([]);
@@ -313,7 +313,7 @@ const resetForm = () => {
 };
 
 const showAddDrawer = () => {
-  drawerVisiable1.value = true;
+  drawerVisible1.value = true;
   drawerTitle1.value = addUserTitle;
   userForm.value = {};
   nextTick(() => {
@@ -322,7 +322,7 @@ const showAddDrawer = () => {
 };
 
 const showUpdateDrawer = (row: User) => {
-  drawerVisiable1.value = true;
+  drawerVisible1.value = true;
   drawerTitle1.value = updateUserTitle;
   userForm.value = JSON.parse(JSON.stringify(row));
   refresh.value = row.username == useUserStore().username;
@@ -331,7 +331,7 @@ const showUpdateDrawer = (row: User) => {
   });
 };
 const cancelClick = () => {
-  drawerVisiable1.value = false;
+  drawerVisible1.value = false;
   userForm.value = {};
 };
 const saveUser = async () => {
@@ -351,7 +351,7 @@ const saveUser = async () => {
     } else {
       await getUserList();
     }
-    drawerVisiable1.value = false;
+    drawerVisible1.value = false;
   } else {
     ElNotification({
       type: 'error',
@@ -360,7 +360,6 @@ const saveUser = async () => {
   }
 };
 
-const handleSelectionChange = () => {};
 const deleteuser = async (row) => {
   const result: ResDeleteUserListData = await reqDeleteUser(row.id);
   if (result.code === 200) {
@@ -397,13 +396,13 @@ const deleteUserList = async () => {
   await getUserList();
 };
 const getUserList = async () => {
-  lodingTable.value = true;
+  loadingTable.value = true;
   const res: ResGetUserListData = await reqGetUserList(
     pageCurrent.value,
     pageSize.value,
     searchParams.value,
   );
-  lodingTable.value = false;
+  loadingTable.value = false;
   if (res.code == 200) {
     pageTotal.value = res.data.total;
     userList.value = res.data.records;
@@ -428,7 +427,7 @@ const setRole = async (row) => {
   if (result.code === 200) {
     allRole.value = result.data.allRolesList;
     checkedRole.value = result.data.assignRoles;
-    drawerVisiable2.value = true;
+    drawerVisible2.value = true;
   } else {
     ElNotification({
       type: 'error',
@@ -438,7 +437,7 @@ const setRole = async (row) => {
 };
 
 const cancelClickRole = () => {
-  drawerVisiable2.value = false;
+  drawerVisible2.value = false;
 };
 const handleCheckAllRoleChange = (val: boolean) => {
   checkedRole.value = val ? allRole.value : [];
@@ -466,7 +465,7 @@ const saveRole = async () => {
       message: '分配角色成功！',
     });
     getUserList();
-    drawerVisiable2.value = false;
+    drawerVisible2.value = false;
   } else {
     ElNotification({
       type: 'error',
