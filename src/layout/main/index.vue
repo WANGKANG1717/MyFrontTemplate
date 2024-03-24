@@ -1,7 +1,7 @@
 <template>
   <router-view v-slot="{ Component }">
     <!-- 用来实现页面切换的动画效果 -->
-    <transition name="fade">
+    <transition name="fade" mode="out-in">
       <component :is="Component" v-if="flag" />
     </transition>
   </router-view>

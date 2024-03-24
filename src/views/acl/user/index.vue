@@ -33,6 +33,7 @@
         :data="userList"
         @selection-change="handleSelectionChange"
         ref="userTableRef"
+        v-loading="lodingTable"
       >
         <el-table-column type="selection"></el-table-column>
         <el-table-column label="#" width="50" type="index"></el-table-column>
@@ -226,6 +227,7 @@ const searchParams: Ref<ReqGetUserListData> = ref({ username: '', name: '' });
 // 表格数据
 const userList: Ref<Records> = ref([]);
 const userTableRef = ref();
+const lodingTable = ref(false);
 // 抽屉相关
 const refresh = ref(false);
 const drawerVisiable1 = ref(false);
@@ -391,11 +393,13 @@ const deleteUserList = async () => {
   getUserList();
 };
 const getUserList = async () => {
+  lodingTable.value = true;
   const res: ResGetUserListData = await reqGetUserList(
     pageCurrent.value,
     pageSize.value,
     searchParams.value,
   );
+  lodingTable.value = false;
   if (res.code == 200) {
     pageTotal.value = res.data.total;
     userList.value = res.data.records;
