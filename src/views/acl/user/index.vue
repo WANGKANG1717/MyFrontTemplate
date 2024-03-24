@@ -1,13 +1,22 @@
 <template>
   <el-card style="height: 70px; margin-bottom: 20px">
     <el-form :inline="true" class="el-form-top">
-      <el-form-item label="用户名：">
-        <el-input
-          placeholder="请输入用户名"
-          v-model="searchName"
-          class="el-form-input"
-        ></el-input>
-      </el-form-item>
+      <div>
+        <el-form-item label="用户名：">
+          <el-input
+            placeholder="请输入用户名"
+            v-model="searchParams.username"
+            class="el-form-input"
+          ></el-input>
+        </el-form-item>
+        <el-form-item label="用户昵称：">
+          <el-input
+            placeholder="请输入用户名"
+            v-model="searchParams.name"
+            class="el-form-input"
+          ></el-input>
+        </el-form-item>
+      </div>
       <el-form-item>
         <el-button type="primary" @click="search">搜索</el-button>
         <el-button type="primary" @click="resetForm">重置</el-button>
@@ -22,6 +31,7 @@
       style="margin: 10px 0px"
       :data="userList"
       @selection-change="handleSelectionChange"
+      ref="userTableRef"
     >
       <el-table-column type="selection"></el-table-column>
       <el-table-column label="#" width="50" type="index"></el-table-column>
@@ -62,7 +72,7 @@
             type="primary"
             size="small"
             icon="User"
-            @click="addRole(row)"
+            @click="setRole(row)"
           >
             分配角色
           </el-button>
@@ -135,61 +145,103 @@
         </div>
       </template>
     </el-drawer>
-    <!--   分配角色   -->
-    <!--    <el-drawer title="分配角色" v-model="drawerVisiable2">-->
-    <!--      <template #default>-->
-    <!--        <el-form label-width="80px">-->
-    <!--          <el-form-item label="用户名：">-->
-    <!--            <el-input v-model="userPrame.name" :disabled="true"></el-input>-->
-    <!--          </el-form-item>-->
-    <!--          <el-form-item label="角色列表">-->
-    <!--            <el-checkbox-->
-    <!--              v-model="checkAll"-->
-    <!--              :indeterminate="inCheckAllChange"-->
-    <!--              @change="handleCheckAllChange"-->
-    <!--            >-->
-    <!--              全选-->
-    <!--            </el-checkbox>-->
-    <!--            <el-checkbox-group v-model="assRole" @change="handleCheckChange">-->
-    <!--              <el-checkbox v-for="city in allRole" :label="city" :key="city">-->
-    <!--                {{ city.roleName }}-->
-    <!--              </el-checkbox>-->
-    <!--            </el-checkbox-group>-->
-    <!--          </el-form-item>-->
-    <!--        </el-form>-->
-    <!--      </template>-->
-    <!--      <template #footer>-->
-    <!--        <div style="flex: auto">-->
-    <!--          <el-button @click="cancelClickRole">取消</el-button>-->
-    <!--          <el-button type="primary" @click="saverole">保存</el-button>-->
-    <!--        </div>-->
-    <!--      </template>-->
-    <!--    </el-drawer>-->
+    <!--    分配角色   -->
+    <el-drawer title="分配角色" v-model="drawerVisiable2">
+      <template #default>
+        <el-form label-width="80px">
+          <el-form-item label="用户名：">
+            <el-input
+              v-model="addRoleUser.username"
+              :disabled="true"
+            ></el-input>
+          </el-form-item>
+          <el-form-item label="角色列表">
+            <el-checkbox
+              v-model="checkAllRole"
+              :indeterminate="isIndeterminateRole"
+              @change="handleCheckAllRoleChange"
+              style="margin-right: 100%"
+            >
+              全选
+            </el-checkbox>
+            <el-checkbox-group
+              v-model="checkedRole"
+              @change="handleCheckedRoleChange"
+            >
+              <el-checkbox
+                v-for="(role, index) in allRole"
+                :label="role"
+                :key="index"
+                :value="role"
+              >
+                {{ role.roleName }}
+              </el-checkbox>
+            </el-checkbox-group>
+          </el-form-item>
+        </el-form>
+      </template>
+      <template #footer>
+        <div style="flex: auto">
+          <el-button @click="cancelClickRole">取消</el-button>
+          <el-button type="primary" @click="saveRole">保存</el-button>
+        </div>
+      </template>
+    </el-drawer>
   </el-card>
 </template>
 
 <script setup lang="ts">
 import { Ref, ref, onMounted, nextTick } from 'vue';
-import { reqAddOrUpdateUser, reqGetUserList } from '@/api/acl/user';
+import {
+  reqAddOrUpdateUser,
+  reqDeleteUser,
+  reqDeleteUserList,
+  reqGetUserList,
+} from '@/api/acl/user';
 import { ElNotification } from 'element-plus';
-import { GetUserListResData, Records, User } from '@/api/acl/user/type.ts';
+import {
+  DeleteUserListResData,
+  GetUserListReqData,
+  GetUserListResData,
+  Records,
+  User,
+} from '@/api/acl/user/type.ts';
 import { ResponseData } from '@/api';
 import useUserStore from '@/store/modules/user.ts';
+// 固定变量
 const addUserTitle = '添加用户';
 const updateUserTitle = '编辑用户';
-
-onMounted(() => {
-  getUserList();
-});
-
-const searchName = ref('');
-const search = () => {};
-const resetForm = () => {};
-
+// 搜索
+const searchParams: Ref<GetUserListReqData> = ref({ username: '', name: '' });
+// 表格数据
+const userList: Ref<Records> = ref([]);
+const userTableRef = ref();
+// 抽屉相关
+const refresh = ref(false);
 const drawerVisiable1 = ref(false);
 const drawerTitle1 = ref('');
+// 添加、更新、删除用户相关
 const userForm: Ref<User> = ref({ username: '', name: '', password: '' });
 const userFormRef = ref();
+// 分页相关
+const pageCurrent = ref(1);
+const pageSize = ref(10);
+const pageTotal = ref(100);
+// 分配角色相关
+const drawerVisiable2 = ref(false);
+const addRoleUser = ref({ username: '' });
+const allRole = ref([
+  { roleName: '1' },
+  { roleName: '2' },
+  { roleName: '3' },
+  { roleName: '4' },
+  { roleName: '5' },
+  { roleName: '6' },
+]);
+const checkedRole = ref([]);
+const checkAllRole = ref(false);
+const isIndeterminateRole = ref(false);
+
 const validatorUsername = (rule: any, value: any, callBack: any) => {
   // 用户名字|昵称 至少5位
   if (value && value.trim().length >= 5) {
@@ -234,6 +286,16 @@ const rulesUserForm = {
   ],
 };
 
+const search = () => {
+  pageCurrent.value = 1;
+  getUserList();
+};
+const resetForm = () => {
+  pageCurrent.value = 1;
+  searchParams.value = { username: '', name: '' };
+  getUserList();
+};
+
 const showAddDrawer = () => {
   drawerVisiable1.value = true;
   drawerTitle1.value = addUserTitle;
@@ -242,7 +304,7 @@ const showAddDrawer = () => {
     userFormRef.value.clearValidate();
   });
 };
-const refresh = ref(false);
+
 const showUpdateDrawer = (row: User) => {
   drawerVisiable1.value = true;
   drawerTitle1.value = updateUserTitle;
@@ -283,26 +345,81 @@ const saveUser = async () => {
     });
   }
 };
-const deleteUserList = () => {};
 
-const userList: Ref<Records> = ref([]);
 const handleSelectionChange = () => {};
-const deleteuser = (row) => {};
-const addRole = (row) => {};
-
-const pageCurrent = ref(1);
-const pageSize = ref(10);
-const pageTotal = ref(100);
+const deleteuser = async (row) => {
+  const result: DeleteUserListResData = await reqDeleteUser(row.id);
+  if (result.code === 200) {
+    ElNotification({
+      type: 'success',
+      message: '删除成功！',
+    });
+    if (userList.value.length <= 1) {
+      pageCurrent.value = 1;
+    }
+    getUserList();
+  } else {
+    ElNotification({
+      type: 'error',
+      message: result.data,
+    });
+  }
+};
+const deleteUserList = async () => {
+  const idList = userTableRef.value.getSelectionRows().map((item) => item.id);
+  const result: DeleteUserListResData = await reqDeleteUserList(idList);
+  if (result.code === 200) {
+    ElNotification({
+      type: 'success',
+      message: '批量删除成功！',
+    });
+  } else {
+    ElNotification({
+      type: 'error',
+      message: '批量删除失败！',
+    });
+  }
+  pageCurrent.value = 1;
+  getUserList();
+};
 const getUserList = async () => {
   const res: GetUserListResData = await reqGetUserList(
     pageCurrent.value,
     pageSize.value,
+    searchParams.value,
   );
   if (res.code == 200) {
     pageTotal.value = res.data.total;
     userList.value = res.data.records;
   }
 };
+
+const setRole = (row) => {
+  addRoleUser.value = JSON.parse(JSON.stringify(row));
+  drawerVisiable2.value = true;
+};
+
+const cancelClickRole = () => {
+  drawerVisiable2.value = false;
+};
+const saveRole = () => {};
+const handleCheckRoleChange = () => {};
+const isIndeterminateRolev = () => {};
+const handleCheckAllRoleChange = (val: boolean) => {
+  checkedRole.value = val ? allRole.value : [];
+  isIndeterminateRole.value = false;
+};
+
+const handleCheckedRoleChange = (value: any[]) => {
+  const checkedCount = value.length;
+  checkAllRole.value = checkedCount === allRole.value.length;
+  isIndeterminateRole.value =
+    checkedCount > 0 && checkedCount < allRole.value.length;
+};
+
+onMounted(() => {
+  getUserList();
+});
 
 const handleSizeChange = () => {
   getUserList();
@@ -317,6 +434,7 @@ const handleCurrentChange = () => {
   display: flex;
   justify-content: space-between;
   align-items: center;
+
   .el-form-input {
     width: 250px;
   }
