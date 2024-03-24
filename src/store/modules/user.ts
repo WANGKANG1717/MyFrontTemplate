@@ -4,13 +4,9 @@ import { defineStore } from 'pinia';
 import { constantRoute } from '@/router/routes';
 import { SET_TOKEN, GET_TOKEN, REMOVE_TOKEN } from '@/utils/token';
 import { Ref, ref } from 'vue';
-import {
-  LoginFormData,
-  LoginResponseData,
-  UserInfoResponseData,
-} from '@/api/user/type';
+import { ReqLoginData, ResLoginData, ResUserInfoData } from '@/api/user/type';
 
-/* 
+/*
 由于使用选项式pinia存在一些小问题，有事重构成组合式pinia
 */
 const useUserStore = defineStore('User', () => {
@@ -22,9 +18,9 @@ const useUserStore = defineStore('User', () => {
   const buttons: Ref<string[]> = ref([]); // 按钮权限
   const roles: Ref<string[]> = ref([]); // 角色权限
 
-  const userLogin = async (loginForm: LoginFormData) => {
+  const userLogin = async (loginForm: ReqLoginData) => {
     // console.log(loginForm);
-    const result: LoginResponseData = await reqLogin(loginForm);
+    const result: ResLoginData = await reqLogin(loginForm);
     if (result.code === 200) {
       SET_TOKEN(result.data as string); // 保存token到本地存储
       return 'login success';
@@ -34,7 +30,7 @@ const useUserStore = defineStore('User', () => {
   };
   // 获取用户信息
   const getUserInfo = async () => {
-    const result: UserInfoResponseData = await reqUserInfo();
+    const result: ResUserInfoData = await reqUserInfo();
     if (result.code === 200) {
       username.value = result.data.name;
       avatar.value = result.data.avatar;
@@ -81,7 +77,7 @@ const useUserStore = defineStore('User', () => {
 
 export default useUserStore;
 
-/* 
+/*
 import { reqLogin, reqUserInfo, reqLogout, reqGetMenu } from '@/api/user/user';
 // 创建用户相关的小仓库
 import { defineStore } from 'pinia';
