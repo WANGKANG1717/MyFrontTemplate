@@ -34,8 +34,12 @@ export interface ResGetUserRoleData extends ResponseData {
   data: Role;
 }
 
-export interface reqAddOrUpdateRoleData {
+export interface ReqAddOrUpdateRoleData {
   id?: number;
   remark: string;
   roleName: string;
+}
+
+export interface ResAddOrUpdateRoleData extends ResponseData {
+  data?: string;
 }

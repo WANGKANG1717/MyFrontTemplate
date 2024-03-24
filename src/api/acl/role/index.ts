@@ -1,9 +1,12 @@
 import request from '@/utils/request.ts';
 import {
+  ReqAddOrUpdateRoleData,
   ReqGetRoleListData,
   ResGetRoleListData,
   ResGetUserRoleData,
+  ResAddOrUpdateRoleData,
 } from '@/api/acl/role/type.ts';
+import { ResponseData } from '@/api';
 
 const URL_PREFIX = import.meta.env.VITE_PROXY_PREFIX;
 
@@ -34,13 +37,23 @@ export const reqGetUserRole = (id: number) =>
   );
 
 export const reqDeleteRoleList = (idList: number[]) =>
-  request.delete(URL_PREFIX + Api.DELETE_ROLE_LIST, { data: idList });
+  request.delete<any, ResponseData>(URL_PREFIX + Api.DELETE_ROLE_LIST, {
+    data: idList,
+  });
 
 export const reqDeleteRole = (id: number) =>
-  request.delete(URL_PREFIX + Api.DELETE_ROLE + '/' + id);
+  request.delete<any, ResponseData>(URL_PREFIX + Api.DELETE_ROLE + '/' + id);
 
-export const reqAddRole = (data: any) =>
-  request.post(URL_PREFIX + Api.ADD_ROLE, data);
-
-export const reqUpdateRole = (data: any) =>
-  request.put(URL_PREFIX + Api.UPDATE_ROLE, data);
+export const reqAddOrUpdateRole = (data: ReqAddOrUpdateRoleData) => {
+  if (!data.id) {
+    return request.post<any, ResAddOrUpdateRoleData>(
+      URL_PREFIX + Api.ADD_ROLE,
+      data,
+    );
+  } else {
+    return request.put<any, ResAddOrUpdateRoleData>(
+      URL_PREFIX + Api.UPDATE_ROLE,
+      data,
+    );
+  }
+};
