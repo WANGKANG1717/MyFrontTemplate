@@ -1,10 +1,10 @@
-import { reqLogin, reqUserInfo, reqLogout } from '@/api/user/user';
+import { reqLogin, reqUserInfo, reqLogout } from '@/api/login/user';
 // 创建用户相关的小仓库
 import { defineStore } from 'pinia';
 import { constantRoute } from '@/router/routes';
 import { SET_TOKEN, GET_TOKEN, REMOVE_TOKEN } from '@/utils/token';
 import { Ref, ref } from 'vue';
-import { ReqLoginData, ResLoginData, ResUserInfoData } from '@/api/user/type';
+import { ReqLoginData, ResLoginData, ResUserInfoData } from '@/api/login/type';
 
 /*
 由于使用选项式pinia存在一些小问题，有事重构成组合式pinia
