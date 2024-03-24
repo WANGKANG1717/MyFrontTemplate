@@ -1,4 +1,9 @@
 import { ResponseData } from '@/api';
+export interface GetUserListReqData {
+  username: string;
+  name: string;
+}
+
 export interface User {
   id?: number;
   createTime?: string;
@@ -11,6 +16,7 @@ export interface User {
 }
 
 export type Records = User[];
+
 export interface GetUserListResData extends ResponseData {
   data: {
     records: Records;
@@ -19,4 +25,8 @@ export interface GetUserListResData extends ResponseData {
     current: number;
     pages: number;
   };
+}
+
+export interface DeleteUserListResData extends ResponseData {
+  data: string;
 }
