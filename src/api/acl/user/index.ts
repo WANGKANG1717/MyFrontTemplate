@@ -1,8 +1,9 @@
 import request from '@/utils/request.ts';
 import {
-  DeleteUserListResData,
-  GetUserListReqData,
-  GetUserListResData,
+  ReqAssignUserRoleData,
+  ResDeleteUserListData,
+  ReqGetUserListData,
+  ResGetUserListData,
   User,
 } from '@/api/acl/user/type.ts';
 
@@ -14,14 +15,18 @@ enum Api {
   UPDATE_USER = '/admin/acl/user/update',
   DELETE_USER = '/admin/acl/user/remove', // /{id}
   DELETE_USER_LIST = '/admin/acl/user/batchRemove',
+  GET_USER_ROLE_LIST = '/admin/acl/user/toAssign', // /{adminId}
+  ASSIGN_USER_ROLE = '/admin/acl/user/doAssign',
+  ASSIGN_USER_ROLE_LIST = '/admin/acl/user/doAssignRole',
+  GET_USER_INFO = '/admin/acl/user/get', // /{id}
 }
 
 export const reqGetUserList = (
   page: number,
   limit: number,
-  params: GetUserListReqData,
+  params: ReqGetUserListData,
 ) =>
-  request.get<any, GetUserListResData>(
+  request.get<any, ResGetUserListData>(
     URL_PREFIX + Api.GET_USER_LIST_URL + '/' + page + '/' + limit,
     { params },
   );
@@ -35,12 +40,20 @@ export const reqAddOrUpdateUser = (data: User) => {
 };
 
 export const reqDeleteUser = (id: number) =>
-  request.delete<any, DeleteUserListResData>(
+  request.delete<any, ResDeleteUserListData>(
     URL_PREFIX + Api.DELETE_USER + '/' + id,
   );
 
 export const reqDeleteUserList = (data: number[]) =>
-  request.delete<any, DeleteUserListResData>(
+  request.delete<any, ResDeleteUserListData>(
     URL_PREFIX + Api.DELETE_USER_LIST,
     { data },
   );
+export const reqGetUserRoleList = (id: number) =>
+  request.get<any, any>(URL_PREFIX + Api.GET_USER_ROLE_LIST + '/' + id);
+
+export const reqAssignUserRole = (params: ReqAssignUserRoleData) =>
+  request.post<any, any>(URL_PREFIX + Api.ASSIGN_USER_ROLE, { params });
+
+export const reqAssignUserRoleList = (data: any) =>
+  request.post<any, any>(URL_PREFIX + Api.ASSIGN_USER_ROLE_LIST, data);
