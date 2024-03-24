@@ -223,7 +223,6 @@ import {
   Records,
   User,
   ResGetUserRoleListData,
-  ReqAssignUserRoleListData,
 } from '@/api/acl/user/type.ts';
 import { ResponseData } from '@/api';
 import useUserStore from '@/store/modules/user.ts';
@@ -326,11 +325,7 @@ const showUpdateDrawer = (row: User) => {
   drawerVisiable1.value = true;
   drawerTitle1.value = updateUserTitle;
   userForm.value = JSON.parse(JSON.stringify(row));
-  if (row.username == useUserStore().username) {
-    refresh.value = true;
-  } else {
-    refresh.value = false;
-  }
+  refresh.value = row.username == useUserStore().username;
   nextTick(() => {
     userFormRef.value.clearValidate();
   });
@@ -353,8 +348,9 @@ const saveUser = async () => {
     // pageCurrent.value = userForm.value.id ? pageCurrent.value : 1;
     if (refresh.value === true) {
       window.location.reload();
+    } else {
+      await getUserList();
     }
-    getUserList();
     drawerVisiable1.value = false;
   } else {
     ElNotification({
@@ -375,7 +371,7 @@ const deleteuser = async (row) => {
     if (userList.value.length <= 1) {
       pageCurrent.value = 1;
     }
-    getUserList();
+    await getUserList();
   } else {
     ElNotification({
       type: 'error',
@@ -398,7 +394,7 @@ const deleteUserList = async () => {
     });
   }
   pageCurrent.value = 1;
-  getUserList();
+  await getUserList();
 };
 const getUserList = async () => {
   lodingTable.value = true;
@@ -411,6 +407,11 @@ const getUserList = async () => {
   if (res.code == 200) {
     pageTotal.value = res.data.total;
     userList.value = res.data.records;
+  } else {
+    ElNotification({
+      type: 'error',
+      message: '获取用户列表失败！' + res.message,
+    });
   }
 };
 
