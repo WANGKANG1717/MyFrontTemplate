@@ -39,7 +39,6 @@
         border
         style="margin: 10px 0px"
         :data="userList"
-        @selection-change="handleSelectionChange"
         ref="userTableRef"
         v-loading="loadingTable"
       >
@@ -124,7 +123,7 @@
             <el-form
               label-width="80px"
               :model="userForm"
-              :rules="rulesUserForm"
+              :rules="userFormRules"
               ref="userFormRef"
             >
               <el-form-item label="用户名" prop="username">
@@ -212,6 +211,7 @@ import {
   reqAssignUserRoleList,
   reqDeleteUser,
   reqDeleteUserList,
+  reqGetUserInfo,
   reqGetUserList,
   reqGetUserRoleList,
 } from '@/api/acl/user';
@@ -223,12 +223,10 @@ import {
   Records,
   User,
   ResGetUserRoleListData,
+  ReqGetUserInfoData,
 } from '@/api/acl/user/type.ts';
 import { ResponseData } from '@/api';
 import useUserStore from '@/store/modules/user.ts';
-// 固定变量
-const addUserTitle = '添加用户';
-const updateUserTitle = '编辑用户';
 // 搜索
 const searchParams: Ref<ReqGetUserListData> = ref({ username: '', name: '' });
 // 表格数据
@@ -242,22 +240,7 @@ const drawerTitle1 = ref('');
 // 添加、更新、删除用户相关
 const userForm: Ref<User> = ref({ username: '', name: '', password: '' });
 const userFormRef = ref();
-// 分页相关
-const pageCurrent = ref(1);
-const pageSize = ref(10);
-const pageTotal = ref(100);
-// 分配角色相关
-const drawerVisible2 = ref(false);
-const addRoleUser = ref({ username: '', id: -1 });
-const allRole = ref([]);
-const checkedRole = ref([]);
-const checkAllRole = ref(false);
-const isIndeterminateRole = ref(false);
-
-onMounted(() => {
-  getUserList();
-});
-
+//表单校验
 const validatorUsername = (rule: any, value: any, callBack: any) => {
   // 用户名字|昵称 至少5位
   if (value && value.trim().length >= 5) {
@@ -266,8 +249,7 @@ const validatorUsername = (rule: any, value: any, callBack: any) => {
     callBack(new Error('用户名至少5位'));
   }
 };
-//表单校验
-const rulesUserForm = {
+const userFormRules = {
   username: [
     {
       required: true,
@@ -301,6 +283,21 @@ const rulesUserForm = {
     },
   ],
 };
+// 分页相关
+const pageCurrent = ref(1);
+const pageSize = ref(10);
+const pageTotal = ref(100);
+// 分配角色相关
+const drawerVisible2 = ref(false);
+const addRoleUser = ref({ username: '', id: -1 });
+const allRole = ref([]);
+const checkedRole = ref([]);
+const checkAllRole = ref(false);
+const isIndeterminateRole = ref(false);
+
+onMounted(() => {
+  getUserList();
+});
 
 const search = () => {
   pageCurrent.value = 1;
@@ -314,28 +311,40 @@ const resetForm = () => {
 
 const showAddDrawer = () => {
   drawerVisible1.value = true;
-  drawerTitle1.value = addUserTitle;
+  drawerTitle1.value = '添加用户';
   userForm.value = {};
   nextTick(() => {
     userFormRef.value.clearValidate();
   });
 };
 
-const showUpdateDrawer = (row: User) => {
-  drawerVisible1.value = true;
-  drawerTitle1.value = updateUserTitle;
-  userForm.value = JSON.parse(JSON.stringify(row));
-  refresh.value = row.username == useUserStore().username;
-  nextTick(() => {
-    userFormRef.value.clearValidate();
-  });
+const showUpdateDrawer = async (row) => {
+  const result: ReqGetUserInfoData = await reqGetUserInfo(row.id);
+  if (result.code === 200) {
+    drawerVisible1.value = true;
+    drawerTitle1.value = '编辑用户';
+    userForm.value = result.data;
+    refresh.value = row.username == useUserStore().username;
+    nextTick(() => {
+      userFormRef.value.clearValidate();
+    });
+  } else {
+    ElNotification({
+      type: 'error',
+      message: '查询用户信息失败',
+    });
+  }
 };
 const cancelClick = () => {
   drawerVisible1.value = false;
   userForm.value = {};
 };
 const saveUser = async () => {
-  await userFormRef.value.validate();
+  try {
+    await userFormRef.value.validate();
+  } catch {
+    return;
+  }
   const result: ResponseData = await reqAddOrUpdateUser(userForm.value);
   console.log(result);
   console.log(result.code);
@@ -479,6 +488,7 @@ const saveRole = async () => {
 .el-card-top {
   height: 70px;
   margin-bottom: 20px;
+
   .el-form-top {
     display: flex;
     justify-content: space-between;

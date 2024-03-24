@@ -51,3 +51,7 @@ export interface ReqAssignUserRoleListData {
   roleIdList: number[];
   userId: number;
 }
+
+export interface ReqGetUserInfoData extends ResponseData {
+  data: User;
+}
