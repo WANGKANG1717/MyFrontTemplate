@@ -1,5 +1,5 @@
 import { ResponseData } from '@/api';
-export interface GetUserListReqData {
+export interface ReqGetUserListData {
   username: string;
   name: string;
 }
@@ -17,7 +17,7 @@ export interface User {
 
 export type Records = User[];
 
-export interface GetUserListResData extends ResponseData {
+export interface ResGetUserListData extends ResponseData {
   data: {
     records: Records;
     total: number;
@@ -27,6 +27,10 @@ export interface GetUserListResData extends ResponseData {
   };
 }
 
-export interface DeleteUserListResData extends ResponseData {
+export interface ResDeleteUserListData extends ResponseData {
   data: string;
+}
+export interface ReqAssignUserRoleData {
+  adminId: number;
+  roleId: number;
 }
