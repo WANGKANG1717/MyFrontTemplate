@@ -137,7 +137,7 @@
       <el-drawer title="分配权限" v-model="drawerVisible2">
         <template #default>
           <el-tree
-            ref="permissionTree"
+            ref="permissionTreeRef"
             :data="permissionData"
             :props="permissionDefaultProps"
             show-checkbox
@@ -174,7 +174,16 @@ import {
   ResAddOrUpdateRoleData,
   Role,
 } from '@/api/acl/role/type.ts';
-import { ResponseData } from '@/api';
+import { ResponseData, ResponseData2 } from '@/api';
+import {
+  reqAssignPermissionList,
+  reqGetRolePermission,
+} from '@/api/acl/permission';
+import {
+  Permission,
+  ReqAssignPermissionListData,
+  ResGetAllPermissionData,
+} from '@/api/acl/permission/type.ts';
 
 onMounted(() => {
   getRoleList();
@@ -212,10 +221,11 @@ const roleFormRules = {
 };
 const roleFormRef = ref();
 // 权限树相关
-const permissionTree = ref();
-const permissionData = ref({});
-const permissionDefaultProps = ref({ children: 'children', label: 'label' });
+const permissionTreeRef = ref();
+const permissionData = ref([]);
+const permissionDefaultProps = ref({ children: 'children', label: 'name' });
 const permissionCheckedKeys = ref([]);
+const roleIdToSetPermission = ref(-1);
 
 const search = () => {
   getRoleList();
@@ -277,8 +287,33 @@ const deleteRoleList = async () => {
   pageCurrent.value = 1;
   await getRoleList();
 };
-const setPermission = (row) => {
-  drawerVisible2.value = true;
+const setPermission = async (row) => {
+  roleIdToSetPermission.value = row.id;
+  const result: ResGetAllPermissionData = await reqGetRolePermission(row.id);
+  if (result.code === 200) {
+    permissionData.value = result.data;
+    permissionCheckedKeys.value = [];
+    filterPermissionCheckedKeys(result.data, permissionCheckedKeys.value);
+    drawerVisible2.value = true;
+  } else {
+    ElNotification({
+      type: 'error',
+      message: '获取菜单列表失败',
+    });
+  }
+};
+const filterPermissionCheckedKeys = (
+  allPermission: Permission[],
+  permissionCheckedKeys: number[],
+) => {
+  allPermission.forEach((item) => {
+    if (item.select && (!item.children || item.children.length == 0)) {
+      permissionCheckedKeys.push(item.id);
+    }
+    if (item.children && item.children.length > 0) {
+      filterPermissionCheckedKeys(item.children, permissionCheckedKeys);
+    }
+  });
 };
 const editRole = async (row) => {
   const result = await reqGetRoleInfo(row.id);
@@ -340,8 +375,30 @@ const handleSizeChange = () => {
 const handleCurrentChange = () => {
   getRoleList();
 };
-const cancelPermission = () => {};
-const confirmPermission = () => {};
+const cancelPermission = () => {
+  drawerVisible2.value = false;
+};
+const confirmPermission = async () => {
+  const arr = permissionTreeRef.value.getCheckedKeys();
+  const arr1 = permissionTreeRef.value.getHalfCheckedKeys();
+  let permissionIdList = arr.concat(arr1);
+  const data: ReqAssignPermissionListData = {
+    permissionIdList: permissionIdList,
+    roleId: roleIdToSetPermission.value,
+  };
+  const result: ResponseData2 = await reqAssignPermissionList(data);
+  if (result.code === 200) {
+    await getRoleList();
+    drawerVisible2.value = false;
+    ElNotification({ type: 'success', message: result.message });
+  } else {
+    ElNotification({ type: 'error', message: result.message });
+  }
+  reset();
+};
+const reset = () => {
+  // settingStore.refresh = !settingStore.refresh;
+};
 </script>
 
 <style scoped lang="scss">

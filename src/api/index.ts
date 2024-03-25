@@ -4,3 +4,10 @@ export interface ResponseData {
   message: string;
   ok: boolean;
 }
+
+export interface ResponseData2 {
+  code: number;
+  message: string;
+  ok: boolean;
+  data?: string | null;
+}
