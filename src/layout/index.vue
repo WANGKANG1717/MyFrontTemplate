@@ -81,7 +81,6 @@ export default {
     }
 
     .layout_main {
-      //background-color: aquamarine;
       width: 100%;
       height: calc(100vh - $base-layout-tabbar-height);
 
@@ -89,8 +88,7 @@ export default {
       padding: 20px;
       .main {
         width: 100%;
-        height: 100%;
-        //background-color: aliceblue;
+        height: 2000%;
       }
     }
   }
