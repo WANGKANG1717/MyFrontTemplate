@@ -473,7 +473,7 @@ const saveRole = async () => {
       type: 'success',
       message: '分配角色成功！',
     });
-    getUserList();
+    window.location.reload();
     drawerVisible2.value = false;
   } else {
     ElNotification({
