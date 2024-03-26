@@ -47,7 +47,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
+import { onMounted, ref } from 'vue';
 import { useRouter, useRoute } from 'vue-router';
 import { ElNotification } from 'element-plus';
 import useLayoutSettingStore from '@/store/modules/setting';
@@ -116,11 +116,12 @@ const predefineColors = ref([
 
 // 暗黑模式相关变量和方法
 const darkMode = ref(false);
+onMounted(() => {
+  darkMode.value = layoutSettingStore.getDarkMode();
+  layoutSettingStore.setDarkMode(darkMode.value);
+});
 const changeDarkMode = () => {
-  // 获取html根节点
-  const html = document.documentElement;
-  // 判断html标签是否有类名dark
-  darkMode.value ? (html.className = 'dark') : (html.className = '');
+  layoutSettingStore.setDarkMode(darkMode.value);
 };
 </script>
 
