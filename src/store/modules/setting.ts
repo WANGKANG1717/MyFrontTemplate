@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia';
 import { GET_DARK_MODE, SET_DARK_MODE } from '@/utils/darkMode.ts';
+import { GET_THEME_COLOR, SET_THEME_COLOR } from '@/utils/themeColor.ts';
 
 const useLayoutSettingStore = defineStore('SettingStore', {
   state: () => {
@@ -19,6 +20,15 @@ const useLayoutSettingStore = defineStore('SettingStore', {
     },
     getDarkMode: () => {
       return GET_DARK_MODE();
+    },
+    setThemeColor(themeColor: string) {
+      // 箭头函数里面没有this
+      SET_THEME_COLOR(themeColor);
+      const html = document.documentElement;
+      html.style.setProperty('--el-color-primary', themeColor);
+    },
+    getThemeColor: (): string => {
+      return GET_THEME_COLOR();
     },
   },
 });
