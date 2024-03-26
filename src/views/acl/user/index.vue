@@ -29,15 +29,25 @@
       </el-form>
     </el-card>
     <el-card>
-      <el-button type="primary" @click="showAddDrawer()" icon="Plus">
+      <el-button
+        type="primary"
+        @click="showAddDrawer()"
+        icon="Plus"
+        v-has="'btn.User.add'"
+      >
         添加
       </el-button>
-      <el-button type="danger" @click="deleteUserList" icon="Delete">
+      <el-button
+        type="danger"
+        @click="deleteUserList"
+        icon="Delete"
+        v-has="'btn.User.remove'"
+      >
         批量删除
       </el-button>
       <el-table
         border
-        style="margin: 10px 0px"
+        style="margin: 10px 0"
         :data="userList"
         ref="userTableRef"
         v-loading="loadingTable"
@@ -82,6 +92,7 @@
               size="small"
               icon="User"
               @click="setRole(row)"
+              v-has="'btn.User.assgin'"
             >
               分配角色
             </el-button>
@@ -90,6 +101,7 @@
               size="small"
               icon="Edit"
               @click="showUpdateDrawer(row)"
+              v-has="'btn.User.update'"
             >
               编辑
             </el-button>
@@ -98,7 +110,12 @@
               @confirm="deleteuser(row)"
             >
               <template #reference>
-                <el-button type="danger" size="small" icon="Delete">
+                <el-button
+                  type="danger"
+                  size="small"
+                  icon="Delete"
+                  v-has="'btn.User.remove'"
+                >
                   删除
                 </el-button>
               </template>

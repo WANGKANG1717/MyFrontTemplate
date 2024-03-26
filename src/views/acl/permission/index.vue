@@ -19,6 +19,7 @@
               size="small"
               @click="addPermission(row)"
               :disabled="row.level == 4 ? true : false"
+              v-has="'btn.Permission.add'"
             >
               添加菜单
             </el-button>
@@ -27,6 +28,7 @@
               size="small"
               @click="editPermission(row)"
               :disabled="row.level == 1 ? true : false"
+              v-has="'btn.Permission.update'"
             >
               修改
             </el-button>
@@ -39,6 +41,7 @@
                   type="danger"
                   size="small"
                   :disabled="row.level == 1 ? true : false"
+                  v-has="'btn.Permission.remove'"
                 >
                   删除
                 </el-button>

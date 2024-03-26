@@ -22,8 +22,20 @@
       </el-form>
     </el-card>
     <el-card>
-      <el-button type="primary" icon="Plus" @click="addRole">添加</el-button>
-      <el-button type="danger" icon="Delete" @click="deleteRoleList">
+      <el-button
+        type="primary"
+        icon="Plus"
+        @click="addRole"
+        v-has="'btn.Role.add'"
+      >
+        添加
+      </el-button>
+      <el-button
+        type="danger"
+        icon="Delete"
+        @click="deleteRoleList"
+        v-has="'btn.Role.remove'"
+      >
         批量删除
       </el-button>
       <el-table
@@ -72,6 +84,7 @@
               size="small"
               icon="User"
               @click="setPermission(row)"
+              v-has="'btn.Role.assgin'"
             >
               分配权限
             </el-button>
@@ -80,6 +93,7 @@
               size="small"
               icon="Edit"
               @click="editRole(row)"
+              v-has="'btn.Role.update'"
             >
               编辑
             </el-button>
@@ -88,7 +102,12 @@
               @confirm="deleteRole(row)"
             >
               <template #reference>
-                <el-button type="danger" size="small" icon="Delete">
+                <el-button
+                  type="danger"
+                  size="small"
+                  icon="Delete"
+                  v-has="'btn.Role.remove'"
+                >
                   删除
                 </el-button>
               </template>

@@ -13,6 +13,7 @@ import { GET_TOKEN } from './utils/token';
 NProgress.configure({ showSpinner: false });
 
 // 全局前置守卫
+// @ts-expect-error
 router.beforeEach(async (to: any, from: any, next: any) => {
   /*
     to: 想要访问的目标路由
@@ -70,6 +71,7 @@ router.beforeEach(async (to: any, from: any, next: any) => {
 });
 
 // 全局后置守卫
+//@ts-expect-error
 router.afterEach((to: any, from: any) => {
   console.log('全局后置钩子');
   NProgress.done(); // 关闭进度条

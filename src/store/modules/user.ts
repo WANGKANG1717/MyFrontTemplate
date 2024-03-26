@@ -7,6 +7,7 @@ import { Ref, ref } from 'vue';
 import { ReqLoginData, ResLoginData, ResUserInfoData } from '@/api/login/type';
 import router from '@/router';
 
+// @ts-expect-error
 import cloneDeep from 'lodash/cloneDeep'; // 用于深拷贝
 
 function filterAsyncRoute(asyncRoute: any, routes: any) {
