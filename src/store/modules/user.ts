@@ -61,9 +61,9 @@ const useUserStore = defineStore('User', () => {
         // 注册用户的路由
         router.addRoute(route);
       });
-      console.log(asyncRoute);
-      console.log(userAsyncRoute);
-      console.log(menuRoutes.value);
+      // console.log(asyncRoute);
+      // console.log(userAsyncRoute);
+      // console.log(menuRoutes.value);
       return 'ok';
     } else {
       return Promise.reject(result.message);

@@ -64,13 +64,6 @@ router.beforeEach(async (to: any, from: any, next: any) => {
           next({ path: '/login', query: { redirect: to.path } });
         }
       }
-      // 校验用户是否有访问权限
-      // const hasPermission = userStore.hasPermission(to.meta.roles);
-      // if (hasPermission) {
-      //   next();
-      // } else {
-      //   next({ path: '/404' });
-      // }
     }
   }
   NProgress.end();

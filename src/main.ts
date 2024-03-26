@@ -26,6 +26,9 @@ app.use(router);
 app.use(pinia);
 // 引入路由鉴权文件
 import './permission';
+// 引入全局自定义指令
+import { hasButton } from '@/directive/has.ts';
+hasButton(app);
 app.mount('#app');
 
 // console.log(import.meta.env);
