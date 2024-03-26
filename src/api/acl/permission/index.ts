@@ -1,5 +1,6 @@
 import request from '@/utils/request.ts';
 import {
+  ReqAddOrUpdatePermissionData,
   ReqAssignPermissionData,
   ReqAssignPermissionListData,
   ResGetAllPermissionData,
@@ -35,15 +36,27 @@ export const reqAssignPermissionList = (data: ReqAssignPermissionListData) =>
   );
 
 export const reqRemovePermission = (id: number) =>
-  request.delete<any, any>(URL_PREFIX + Api.REMOVE_PERMISSION + '/' + id);
+  request.delete<any, ResponseData2>(
+    URL_PREFIX + Api.REMOVE_PERMISSION + '/' + id,
+  );
 
-export const reqAddPermission = (data: any) =>
-  request.post<any, any>(URL_PREFIX + Api.ADD_PERMISSION, data);
+export const reqAddOrUpdatePermission = (
+  data: ReqAddOrUpdatePermissionData,
+) => {
+  if (data.id) {
+    return request.put<any, ResponseData2>(
+      URL_PREFIX + Api.UPDATE_PERMISSION,
+      data,
+    );
+  } else {
+    return request.post<any, ResponseData2>(
+      URL_PREFIX + Api.ADD_PERMISSION,
+      data,
+    );
+  }
+};
 
 export const reqGetRolePermission = (roleId: number) =>
   request.get<any, ResGetAllPermissionData>(
     URL_PREFIX + Api.GET_ROLE_PERMISSION + '/' + roleId,
   );
-
-export const reqUpdatePermission = (data: any) =>
-  request.put<any, any>(URL_PREFIX + Api.UPDATE_PERMISSION, data);

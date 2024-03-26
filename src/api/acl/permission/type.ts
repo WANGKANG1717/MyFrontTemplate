@@ -6,7 +6,7 @@ export interface Permission {
   updateTime: string;
   pid: number;
   name: string;
-  code: number;
+  code: string;
   toCode: number;
   type: number;
   status: number;
@@ -26,4 +26,12 @@ export interface ReqAssignPermissionData {
 export interface ReqAssignPermissionListData {
   permissionIdList: number[];
   roleId: number;
+}
+
+export interface ReqAddOrUpdatePermissionData {
+  id?: number; // id
+  pid: number; // 对应的已有数据的菜单id
+  level: number; // 层级
+  name: string; // 菜单名字
+  code: string; // 菜单路由
 }
