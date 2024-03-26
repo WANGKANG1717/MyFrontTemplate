@@ -394,10 +394,6 @@ const confirmPermission = async () => {
   } else {
     ElNotification({ type: 'error', message: result.message });
   }
-  reset();
-};
-const reset = () => {
-  // settingStore.refresh = !settingStore.refresh;
 };
 </script>
 
