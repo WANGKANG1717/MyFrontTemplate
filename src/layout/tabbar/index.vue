@@ -22,7 +22,7 @@ export default {
   height: 100%;
   display: flex;
   justify-content: space-between;
-  background-image: linear-gradient(to right, white, rgb(247, 247, 247), white);
+  //background-image: linear-gradient(to right, white, rgb(247, 247, 247), white);
 
   .tabbar-left {
     display: flex;

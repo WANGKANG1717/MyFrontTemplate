@@ -1,7 +1,30 @@
 <template>
   <el-button icon="Refresh" circle @click="refresh" />
   <el-button icon="FullScreen" circle @click="fullScreen" />
-  <el-button icon="Setting" circle />
+
+  <el-popover placement="bottom" title="主题设置" :width="300" trigger="click">
+    <template #reference>
+      <el-button icon="Setting" circle></el-button>
+    </template>
+    <el-form>
+      <el-form-item label="主题颜色">
+        <el-color-picker
+          v-model="color"
+          show-alpha
+          :predefine="predefineColors"
+        />
+      </el-form-item>
+      <el-form-item label="暗黑模式">
+        <el-switch
+          v-model="darkMode"
+          inline-prompt
+          active-icon="Moon"
+          inactive-icon="Sunny"
+          @change="changeDarkMode"
+        />
+      </el-form-item>
+    </el-form>
+  </el-popover>
   <el-dropdown @visible-change="handleVisibleChange">
     <div class="el-dropdown-link">
       <img :src="userStore.avatar" class="avatar" />
@@ -70,6 +93,34 @@ const fullScreen = () => {
 const dropdownVisible = ref(false);
 const handleVisibleChange = (val: boolean) => {
   dropdownVisible.value = val;
+};
+
+// 设置主题颜色
+const color = ref('rgba(255, 69, 0, 0.68)');
+const predefineColors = ref([
+  '#ff4500',
+  '#ff8c00',
+  '#ffd700',
+  '#90ee90',
+  '#00ced1',
+  '#1e90ff',
+  '#c71585',
+  'rgba(255, 69, 0, 0.68)',
+  'rgb(255, 120, 0)',
+  'hsv(51, 100, 98)',
+  'hsva(120, 40, 94, 0.5)',
+  'hsl(181, 100%, 37%)',
+  'hsla(209, 100%, 56%, 0.73)',
+  '#c7158577',
+]);
+
+// 暗黑模式相关变量和方法
+const darkMode = ref(false);
+const changeDarkMode = () => {
+  // 获取html根节点
+  const html = document.documentElement;
+  // 判断html标签是否有类名dark
+  darkMode.value ? (html.className = 'dark') : (html.className = '');
 };
 </script>
 
