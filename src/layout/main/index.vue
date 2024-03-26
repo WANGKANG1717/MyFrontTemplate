@@ -40,7 +40,7 @@ export default {
   transform: scale(0);
 }
 .fade-enter-active {
-  transition: all 0.3s;
+  transition: all 0.1s;
 }
 .fade-enter-to {
   opacity: 1;
@@ -52,7 +52,7 @@ export default {
   transform: scale(1);
 }
 .fade-leave-active {
-  transition: all 0.3s;
+  transition: all 0.1s;
 }
 .fade-leave-to {
   opacity: 0;
