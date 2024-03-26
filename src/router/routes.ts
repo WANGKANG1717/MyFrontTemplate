@@ -46,6 +46,20 @@ export const constantRoute = [
       icon: 'Platform',
     },
   },
+  // 404页面
+  {
+    path: '/404',
+    name: '404',
+    component: () => import('@/views/404/index.vue'),
+    meta: {
+      title: '出错啦',
+      hidden: true,
+      icon: 'DocumentDelete',
+    },
+  },
+];
+
+export const asyncRoute = [
   /* 权限管理 */
   {
     path: '/acl',
@@ -144,17 +158,9 @@ export const constantRoute = [
       },
     ],
   },
-  // 404页面
-  {
-    path: '/404',
-    name: '404',
-    component: () => import('@/views/404/index.vue'),
-    meta: {
-      title: '出错啦',
-      hidden: true,
-      icon: 'DocumentDelete',
-    },
-  },
+];
+
+export const anyRoute = [
   // 任意路由
   {
     path: '/:pathMatch(.*)*',

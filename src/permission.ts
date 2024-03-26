@@ -14,7 +14,7 @@ NProgress.configure({ showSpinner: false });
 
 // 全局前置守卫
 router.beforeEach(async (to: any, from: any, next: any) => {
-  /* 
+  /*
     to: 想要访问的目标路由
     from: 当前导航正要离开的路由
     next: 路由放行函数
@@ -54,7 +54,7 @@ router.beforeEach(async (to: any, from: any, next: any) => {
         // 获取用户信息
         try {
           await userStore.getUserInfo();
-          next();
+          next({ ...to }); // 防止刷新动态路由时，路由还没注册好
         } catch (error) {
           ElNotification({
             type: 'success',

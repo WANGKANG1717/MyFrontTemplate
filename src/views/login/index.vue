@@ -110,10 +110,9 @@ const login = async () => {
       message: `HI, ${getTime()}好`,
     });
   } catch (error) {
-    console.log(error);
     ElNotification({
       type: 'error',
-      message: '登录失败！',
+      message: error as string,
     });
   }
 };

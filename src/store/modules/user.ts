@@ -1,10 +1,24 @@
 import { reqLogin, reqUserInfo, reqLogout } from '@/api/login/user';
 // 创建用户相关的小仓库
 import { defineStore } from 'pinia';
-import { constantRoute } from '@/router/routes';
+import { constantRoute, asyncRoute, anyRoute } from '@/router/routes';
 import { SET_TOKEN, GET_TOKEN, REMOVE_TOKEN } from '@/utils/token';
 import { Ref, ref } from 'vue';
 import { ReqLoginData, ResLoginData, ResUserInfoData } from '@/api/login/type';
+import router from '@/router';
+
+import cloneDeep from 'lodash/cloneDeep'; // 用于深拷贝
+
+function filterAsyncRoute(asyncRoute: any, routes: any) {
+  return asyncRoute.filter((item: any) => {
+    if (routes.includes(item.name)) {
+      if (item.children && item.children.length > 0) {
+        item.children = filterAsyncRoute(item.children, routes);
+      }
+      return true;
+    }
+  });
+}
 
 /*
 由于使用选项式pinia存在一些小问题，有事重构成组合式pinia
@@ -37,10 +51,21 @@ const useUserStore = defineStore('User', () => {
       routes.value = result.data.routes;
       buttons.value = result.data.buttons;
       roles.value = result.data.roles;
-      menuRoutes.value = constantRoute;
+      // 筛选路由
+      const userAsyncRoute = filterAsyncRoute(
+        cloneDeep(asyncRoute),
+        routes.value,
+      );
+      menuRoutes.value = [...constantRoute, ...userAsyncRoute, ...anyRoute];
+      [...userAsyncRoute, ...anyRoute].forEach((route: any) => {
+        // 注册用户的路由
+        router.addRoute(route);
+      });
+      console.log(asyncRoute);
+      console.log(userAsyncRoute);
+      console.log(menuRoutes.value);
       return 'ok';
     } else {
-      // return Promise.reject(result.data.message);
       return Promise.reject(result.message);
     }
   };
