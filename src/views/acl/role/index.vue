@@ -388,11 +388,11 @@ const confirmPermission = async () => {
   };
   const result: ResponseData2 = await reqAssignPermissionList(data);
   if (result.code === 200) {
-    await getRoleList();
     drawerVisible2.value = false;
-    ElNotification({ type: 'success', message: result.message });
+    ElNotification({ type: 'success', message: '分配权限成功' });
+    window.location.reload(); // 刷新界面
   } else {
-    ElNotification({ type: 'error', message: result.message });
+    ElNotification({ type: 'error', message: '分配权限失败' });
   }
 };
 </script>
