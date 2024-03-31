@@ -5,7 +5,9 @@
       <p class="bg"></p>
       <slot name="top-right"></slot>
     </div>
-    <slot name="content"></slot>
+    <div class="content">
+      <slot name="content"></slot>
+    </div>
   </div>
 </template>
 
@@ -24,8 +26,11 @@ defineProps({
   background: url(../../images//dataScreen-main-lb.png) no-repeat;
   background-size: 100% 100%;
   margin-top: 10px;
+  display: flex;
+  flex-direction: column;
 
   .top {
+    width: 100%;
     .title {
       color: white;
       font-size: 25px;
@@ -39,6 +44,10 @@ defineProps({
       background-size: 100% 100%;
       margin-top: 10px;
       margin-left: 20px;
+    }
+    .content {
+      width: 100%;
+      height: 100%;
     }
   }
 }

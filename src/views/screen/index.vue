@@ -3,7 +3,11 @@
     <div class="screen" ref="screen">
       <div class="top"><Top /></div>
       <div class="bottom">
-        <div class="left">左</div>
+        <div class="left">
+          <Tourist class="tourist" />
+          <Sex class="sex" />
+          <Age class="age" />
+        </div>
         <div class="center">中</div>
         <div class="right">右</div>
       </div>
@@ -13,6 +17,9 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue';
 import Top from './component/top/index.vue';
+import Tourist from './component/tourist/index.vue';
+import Sex from './component/sex/index.vue';
+import Age from './component/age/index.vue';
 const screen = ref();
 
 onMounted(() => {
@@ -52,15 +59,27 @@ const getScale = (w = 1920, h = 1080) => {
       height: 100%;
       .right {
         flex: 1;
-        background-color: blue;
       }
       .center {
         flex: 2;
-        // background-color: green;
       }
       .left {
         flex: 1;
-        background-color: yellow;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        .tourist {
+          flex: 1.2;
+        }
+
+        .sex {
+          flex: 1;
+        }
+
+        .age {
+          flex: 1;
+        }
       }
     }
   }
