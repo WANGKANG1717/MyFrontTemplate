@@ -4,7 +4,7 @@ import { ElMessage } from 'element-plus';
 import { GET_TOKEN } from './token';
 //创建axios实例
 const request = axios.create({
-  baseURL: import.meta.env.VITE_APP_BASE_API, // 基础路径上会携带/api
+  baseURL: import.meta.env.VITE_PROXY_PREFIX, // 基础路径上会携带/api
   timeout: 5000,
 });
 //请求拦截器

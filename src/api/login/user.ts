@@ -2,8 +2,6 @@
 import request from '@/utils/request';
 import { ReqLoginData, ResLoginData, ResUserInfoData } from './type';
 
-const URL_PREFIX = import.meta.env.VITE_PROXY_PREFIX;
-
 // 请求地址
 enum Api {
   LOGIN_URL = '/admin/acl/index/login',
@@ -13,12 +11,11 @@ enum Api {
 
 // 接口
 export const reqLogin = (data: ReqLoginData) =>
-  request.post<any, ResLoginData>(URL_PREFIX + Api.LOGIN_URL, data);
+  request.post<any, ResLoginData>(Api.LOGIN_URL, data);
 
 // 获取用户信息
 export const reqUserInfo = () =>
-  request.get<any, ResUserInfoData>(URL_PREFIX + Api.USERINFO_URL);
+  request.get<any, ResUserInfoData>(Api.USERINFO_URL);
 
 // 退出登录
-export const reqLogout = () =>
-  request.post<any, any>(URL_PREFIX + Api.LOGOUT_URL);
+export const reqLogout = () => request.post<any, any>(Api.LOGOUT_URL);
