@@ -15,9 +15,11 @@
       :to="{ path: item.path }"
       v-show="item.meta.title"
     >
-      <el-icon class="breadcrumb-icon">
-        <component :is="item.meta.icon"></component>
-      </el-icon>
+      <span v-if="item.meta.icon">
+        <el-icon class="breadcrumb-icon">
+          <component :is="item.meta.icon"></component>
+        </el-icon>
+      </span>
       <span class="breadcrumb-title">{{ item.meta.title }}</span>
     </el-breadcrumb-item>
   </el-breadcrumb>

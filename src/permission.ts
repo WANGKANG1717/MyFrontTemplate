@@ -73,7 +73,6 @@ router.beforeEach(async (to: any, from: any, next: any) => {
 // 全局后置守卫
 //@ts-expect-error
 router.afterEach((to: any, from: any) => {
-  console.log('全局后置钩子');
   NProgress.done(); // 关闭进度条
 });
 
