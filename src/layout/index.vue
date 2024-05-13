@@ -1,7 +1,6 @@
 <template>
   <div class="layout_container">
     <!-- 左侧菜单 -->
-    <!-- :class="{ fold: useSeet.fold ? true : false }" -->
     <div
       class="layout_slider"
       :class="{ fold: layoutSettingStore.fold ? true : false }"

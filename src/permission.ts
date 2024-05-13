@@ -67,7 +67,7 @@ router.beforeEach(async (to: any, from: any, next: any) => {
       }
     }
   }
-  NProgress.end();
+  // NProgress.end();
 });
 
 // 全局后置守卫
