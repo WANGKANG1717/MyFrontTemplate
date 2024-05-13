@@ -1,36 +1,50 @@
 import { defineStore } from 'pinia';
-import { GET_DARK_MODE, SET_DARK_MODE } from '@/utils/darkMode.ts';
-import { GET_THEME_COLOR, SET_THEME_COLOR } from '@/utils/themeColor.ts';
+import defaultSettings from '@/setting';
+import { ref } from 'vue';
 
-const useLayoutSettingStore = defineStore('SettingStore', {
-  state: () => {
-    return {
-      fold: false, // 是否开启折叠菜单
-      refresh: false, // 是否刷新页面
-    };
-  },
-  getters: {},
-  actions: {
-    setDarkMode: (darkMode: boolean) => {
-      // 获取html根节点
-      const html = document.documentElement;
-      // 判断html标签是否有类名dark
-      darkMode ? (html.className = 'dark') : (html.className = '');
-      SET_DARK_MODE(darkMode);
-    },
-    getDarkMode: () => {
-      return GET_DARK_MODE();
-    },
-    setThemeColor(themeColor: string) {
-      // 箭头函数里面没有this
-      SET_THEME_COLOR(themeColor);
-      const html = document.documentElement;
-      html.style.setProperty('--el-color-primary', themeColor);
-    },
-    getThemeColor: (): string => {
-      return GET_THEME_COLOR();
-    },
-  },
+const storageSetting__ = localStorage.getItem('layout-setting');
+const storageSetting = storageSetting__ ? JSON.parse(storageSetting__) : {};
+
+const useLayoutSettingStore = defineStore('SettingStore', () => {
+  const fold = ref(false); // 是否开启折叠菜单
+  const refresh = ref(false); // 是否刷新页面
+  const darkMode = ref(storageSetting.darkMode || defaultSettings.darkMode); // 是否开启暗黑模式
+  const themeColor = ref(
+    storageSetting.themeColor || defaultSettings.themeColor,
+  ); // 主题色
+  const setDarkMode = (darkMode_: boolean) => {
+    darkMode.value = darkMode_;
+    // 获取html根节点
+    const html = document.documentElement;
+    // 判断html标签是否有类名dark
+    darkMode.value ? (html.className = 'dark') : (html.className = '');
+    saveSetting();
+  };
+  const setThemeColor = (themeColor_: string) => {
+    themeColor.value = themeColor_;
+    // 箭头函数里面没有this
+    const html = document.documentElement;
+    html.style.setProperty('--el-color-primary', themeColor.value);
+    saveSetting();
+  };
+
+  const saveSetting = () => {
+    localStorage.setItem(
+      'layout-setting',
+      JSON.stringify({
+        darkMode: darkMode.value,
+        themeColor: themeColor.value,
+      }),
+    );
+  };
+  return {
+    fold,
+    refresh,
+    darkMode,
+    themeColor,
+    setDarkMode,
+    setThemeColor,
+    saveSetting,
+  };
 });
-
 export default useLayoutSettingStore;

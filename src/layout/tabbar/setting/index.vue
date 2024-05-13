@@ -44,30 +44,6 @@
       </el-form>
     </template>
   </el-drawer>
-  <!--  使用el-popover 不好用 -->
-  <!--  <el-popover placement="bottom" title="主题设置" :width="300" trigger="click">-->
-  <!--    <template #reference>-->
-  <!--      <el-button icon="Setting" circle></el-button>-->
-  <!--    </template>-->
-  <!--    <el-form>-->
-  <!--      <el-form-item label="主题颜色">-->
-  <!--        <el-color-picker-->
-  <!--          v-model="color"-->
-  <!--          show-alpha-->
-  <!--          :predefine="predefineColors"-->
-  <!--        />-->
-  <!--      </el-form-item>-->
-  <!--      <el-form-item label="暗黑模式">-->
-  <!--        <el-switch-->
-  <!--          v-model="darkMode"-->
-  <!--          inline-prompt-->
-  <!--          active-icon="Moon"-->
-  <!--          inactive-icon="Sunny"-->
-  <!--          @change="changeDarkMode"-->
-  <!--        />-->
-  <!--      </el-form-item>-->
-  <!--    </el-form>-->
-  <!--  </el-popover>-->
 </template>
 
 <script setup lang="ts">
@@ -76,7 +52,6 @@ import { useRouter, useRoute } from 'vue-router';
 import { ElNotification } from 'element-plus';
 import useLayoutSettingStore from '@/store/modules/setting';
 import useUserStore from '@/store/modules/user';
-import { GET_THEME_COLOR } from '@/utils/themeColor.ts';
 
 const $router = useRouter();
 const $route = useRoute();
@@ -141,7 +116,7 @@ const predefineColors = ref([
 ]);
 
 onMounted(() => {
-  themeColor.value = GET_THEME_COLOR();
+  themeColor.value = layoutSettingStore.themeColor;
   if (themeColor.value) {
     layoutSettingStore.setThemeColor(themeColor.value);
   }
@@ -155,7 +130,7 @@ const setThemeColor = () => {
 // 暗黑模式相关变量和方法
 const darkMode = ref(false);
 onMounted(() => {
-  darkMode.value = layoutSettingStore.getDarkMode();
+  darkMode.value = layoutSettingStore.darkMode;
   layoutSettingStore.setDarkMode(darkMode.value);
 });
 const changeDarkMode = () => {
