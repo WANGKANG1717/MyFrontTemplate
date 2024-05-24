@@ -84,7 +84,7 @@ export default {
       height: calc(100vh - $base-layout-tabbar-height);
 
       overflow: auto;
-      padding: 20px;
+      padding: $base_layout_main_padding;
       .main {
         width: 100%;
         height: 100%;

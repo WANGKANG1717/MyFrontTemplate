@@ -65,6 +65,6 @@ export default {
 
 <style lang="scss" scoped>
 .el-menu-item {
-  background-color: $base-menu-background;
+  background-color: $base-menu-scrollbar-background;
 }
 </style>

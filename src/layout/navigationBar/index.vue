@@ -33,6 +33,7 @@ export default {
 .scrollbar {
   width: 100%;
   height: calc(100vh - $base-menu-logo-height);
+  background-color: $base-menu-scrollbar-background;
   .el-menu {
     border-right: none;
   }
