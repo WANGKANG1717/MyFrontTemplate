@@ -6,7 +6,7 @@ const storageSetting__ = localStorage.getItem('layout-setting');
 const storageSetting = storageSetting__ ? JSON.parse(storageSetting__) : {};
 
 const useLayoutSettingStore = defineStore('SettingStore', () => {
-  const fold = ref(false); // 是否开启折叠菜单
+  const fold = ref(storageSetting.fold || defaultSettings.fold); // 是否开启折叠菜单
   const refresh = ref(false); // 是否刷新页面
   const darkMode = ref(storageSetting.darkMode || defaultSettings.darkMode); // 是否开启暗黑模式
   const themeColor = ref(
@@ -32,6 +32,7 @@ const useLayoutSettingStore = defineStore('SettingStore', () => {
     localStorage.setItem(
       'layout-setting',
       JSON.stringify({
+        fold: fold.value,
         darkMode: darkMode.value,
         themeColor: themeColor.value,
       }),

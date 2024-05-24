@@ -8,4 +8,5 @@ export default {
   msgHidden: false,
   darkMode: false,
   themeColor: null,
+  fold: false,
 };

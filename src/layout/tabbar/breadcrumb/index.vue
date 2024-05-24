@@ -31,6 +31,7 @@ import { useRoute } from 'vue-router';
 const layoutSettingStore = useLayoutSettingStore();
 const handleClick = () => {
   layoutSettingStore.fold = !layoutSettingStore.fold;
+  layoutSettingStore.saveSetting();
 };
 
 const $route = useRoute();
