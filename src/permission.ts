@@ -20,7 +20,7 @@ router.beforeEach(async (to: any, from: any, next: any) => {
     from: 当前导航正要离开的路由
     next: 路由放行函数
     */
-  document.title = setting.title + '-' + to.meta.title; // 动态设置页面标题 这里加到后置守卫可能更好一些
+  document.title = setting.title + (to.meta.title ? '-' + to.meta.title : ''); // 动态设置页面标题 这里加到后置守卫可能更好一些
   NProgress.start(); // 开启进度条
 
   const token = GET_TOKEN();

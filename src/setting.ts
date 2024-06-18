@@ -2,7 +2,7 @@
 
 export default {
   title: 'WANGKANG',
-  logo: './public/logo_wk.ico',
+  logo: 'logo_wk.ico',
   msg: 'hello world',
   logoHidden: false,
   msgHidden: false,
