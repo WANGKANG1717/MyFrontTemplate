@@ -1,18 +1,22 @@
 <template>
   <div class="logo" v-if="!setting.logoHidden">
-    <div class="img-title">
-      <img class="img" :src="setting.logo" />
-      <div class="title" v-if="!layoutSettingStore.fold">
-        {{ setting.title }}
+    <div class="logo-content" v-if="!layoutSettingStore.fold">
+      <div class="logo-title">
+        <img class="img" :src="setting.logo" />
+        <div class="title">
+          {{ setting.title }}
+        </div>
+      </div>
+      <div class="msg" v-if="setting.msg">
+        {{ setting.msg }}
       </div>
     </div>
-    <div
-      class="msg"
-      v-if="!setting.msgHidden"
-      v-show="!layoutSettingStore.fold"
-    >
-      {{ setting.msg }}
-    </div>
+    <el-button
+      v-if="setting.foldMenuPos === 'inside'"
+      @click="handleClick"
+      :icon="layoutSettingStore.fold ? 'Expand' : 'Fold'"
+      class="layout-fold-btn"
+    />
   </div>
 </template>
 
@@ -20,6 +24,9 @@
 import setting from '@/setting';
 import useLayoutSettingStore from '@/store/modules/setting';
 const layoutSettingStore = useLayoutSettingStore();
+const handleClick = () => {
+  layoutSettingStore.fold = !layoutSettingStore.fold;
+};
 </script>
 
 <script lang="ts">
@@ -34,37 +41,55 @@ export default {
   height: $base-menu-logo-height;
   color: white;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
   padding: 15px;
 
-  .img-title {
+  .logo-content {
     display: flex;
-    flex-direction: row;
-    justify-content: space-between;
+    flex-direction: column;
     align-items: center;
-    .img {
-      width: 40px;
-      height: 40px;
+    justify-content: center;
+    width: 100%;
+
+    .logo-title {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      .img {
+        width: 40px;
+        height: 40px;
+      }
+      .title {
+        margin-left: 10px;
+        text-align: left;
+        width: 100%;
+        font-family: '宋体';
+        font-size: 27px;
+        font-weight: bold;
+      }
     }
-    .title {
-      margin-left: 10px;
+    .msg {
       text-align: left;
       width: 100%;
       font-family: '宋体';
-      font-size: 25px;
-      font-weight: bold;
+      font-size: 15px;
+      font-weight: lighter;
+      text-align: center;
     }
   }
-  .msg {
-    margin-left: 10px;
-    text-align: center;
-    width: 100%;
-    font-family: '宋体';
-    margin-top: 10px;
-    font-size: 15px;
-    font-weight: lighter;
+
+  .layout-fold-btn {
+    // margin: 0px 20px 0px 0px;
+    padding: 0px;
+    font-size: 30px;
+    width: 40px;
+    height: 40px;
+    border: none;
+    background-color: transparent;
+    color: $base-fold-button-background;
   }
 }
 </style>

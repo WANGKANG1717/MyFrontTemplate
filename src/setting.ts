@@ -9,7 +9,8 @@ export default {
   darkMode: false,
   themeColor: null,
   fold: false,
-  foldMenuPos: 'inside', // outside | inside
+  foldMenuPos: 'outside', // outside | inside
   showFoldMenu: true,
   showMenu: true,
+  showBreadcrumb: true,
 };

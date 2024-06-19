@@ -1,14 +1,15 @@
 <template>
-  <!-- <el-icon @click="handleClick" style="margin: 0px 20px; font-size: 22px">
-    <component :is="layoutSettingStore.fold ? 'Expand' : 'Fold'"></component>
-  </el-icon> -->
   <el-button
     @click="handleClick"
     :icon="layoutSettingStore.fold ? 'Expand' : 'Fold'"
     class="layout-fold-btn"
     v-if="setting.showFoldMenu && setting.foldMenuPos === 'outside'"
   />
-  <el-breadcrumb separator-icon="ArrowRight">
+  <el-breadcrumb
+    separator-icon="ArrowRight"
+    style="margin-left: 20px"
+    v-if="setting.showBreadcrumb"
+  >
     <!-- 智慧显示拥有title的路由 -->
     <el-breadcrumb-item
       v-for="(item, index) in $route.matched"
@@ -47,7 +48,7 @@ export default {
 
 <style scoped>
 .layout-fold-btn {
-  margin: 0px 20px 0px 10px;
+  margin: 0px 0px 0px 10px;
   padding: 0px;
   font-size: 22px;
   width: 40px;
@@ -56,7 +57,7 @@ export default {
   background-color: transparent;
 }
 .breadcrumb-icon {
-  margin-left: 10px;
+  margin-left: 0px;
 }
 .breadcrumb-title {
   font-size: 15px;
