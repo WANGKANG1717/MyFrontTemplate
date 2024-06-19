@@ -57,7 +57,7 @@ export default {
   background-color: transparent;
 }
 .breadcrumb-icon {
-  margin-left: 0px;
+  margin-right: 5px;
 }
 .breadcrumb-title {
   font-size: 15px;
