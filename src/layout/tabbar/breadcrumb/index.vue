@@ -6,6 +6,7 @@
     @click="handleClick"
     :icon="layoutSettingStore.fold ? 'Expand' : 'Fold'"
     class="layout-fold-btn"
+    v-if="setting.showFoldMenu && setting.foldMenuPos === 'outside'"
   />
   <el-breadcrumb separator-icon="ArrowRight">
     <!-- 智慧显示拥有title的路由 -->
@@ -28,6 +29,7 @@
 <script setup lang="ts">
 import useLayoutSettingStore from '@/store/modules/setting';
 import { useRoute } from 'vue-router';
+import setting from '@/setting';
 const layoutSettingStore = useLayoutSettingStore();
 const handleClick = () => {
   layoutSettingStore.fold = !layoutSettingStore.fold;
@@ -54,7 +56,7 @@ export default {
   background-color: transparent;
 }
 .breadcrumb-icon {
-  margin-right: 5px;
+  margin-left: 10px;
 }
 .breadcrumb-title {
   font-size: 15px;

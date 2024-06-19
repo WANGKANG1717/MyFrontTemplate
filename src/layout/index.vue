@@ -2,8 +2,9 @@
   <div class="layout_container">
     <!-- 左侧菜单 -->
     <div
+      v-if="setting.showMenu"
       class="layout_slider"
-      :class="{ fold: layoutSettingStore.fold ? true : false }"
+      :class="{ fold: layoutSettingStore.fold }"
     >
       <!-- 图标 -->
       <Logo />
@@ -13,7 +14,10 @@
     <!-- 右侧内容 -->
     <div
       class="layout_right"
-      :class="{ fold: layoutSettingStore.fold ? true : false }"
+      :class="{
+        fold: layoutSettingStore.fold && setting.showMenu,
+        fullWidth: !setting.showMenu,
+      }"
     >
       <!-- 顶部导航 -->
       <div class="layout_tabbar"><TabBar /></div>
@@ -31,6 +35,7 @@ import TabBar from './tabbar/index.vue';
 import NavigationBar from './navigationBar/index.vue';
 import useUserStore from '@/store/modules/user';
 import useLayoutSettingStore from '@/store/modules/setting';
+import setting from '@/setting';
 
 const userStore = useUserStore();
 const layoutSettingStore = useLayoutSettingStore();
@@ -70,7 +75,11 @@ export default {
     transition: all 0.3s;
 
     &.fold {
-      width: calc(100vw - $base-menu-fold-width);
+      width: calc(100vw);
+    }
+
+    &.fullWidth {
+      width: 100vw;
     }
 
     .layout_tabbar {
