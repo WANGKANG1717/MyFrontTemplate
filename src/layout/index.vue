@@ -94,9 +94,11 @@ export default {
 
       overflow: auto;
       padding: $base_layout_main_padding;
+      background-color: $base-layout-main-background;
       .main {
         width: 100%;
         height: 100%;
+        background-color: $base-main-area-background;
       }
     }
   }
