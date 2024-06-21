@@ -12,7 +12,7 @@
       </div>
     </div>
     <el-button
-      v-if="setting.foldMenuPos === 'inside'"
+      v-if="setting.foldMenuPos === 'inside' && setting.showFoldMenu"
       @click="handleClick"
       :icon="layoutSettingStore.fold ? 'Expand' : 'Fold'"
       class="layout-fold-btn"
@@ -43,7 +43,7 @@ export default {
   display: flex;
   flex-direction: row;
   align-items: center;
-  justify-content: space-between;
+  justify-content: right;
   padding: 15px;
 
   .logo-content {
