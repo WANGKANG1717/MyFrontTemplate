@@ -1,13 +1,11 @@
 <template>
   <el-scrollbar class="scrollbar">
     <el-menu
-      background-color="$base-menu-background"
       text-color="white"
       active-text-color="skyblue"
       :default-active="$route.path"
       :collapse="layoutSettingStore.fold"
       :collapse-transition="false"
-      popper-class="popper-class"
     >
       <Menu :menuList="menuList" />
     </el-menu>
@@ -34,11 +32,12 @@ export default {
   width: 100%;
   height: calc(100vh - $base-menu-logo-height);
   background-color: $base-menu-scrollbar-background;
-  .el-menu {
+  :deep(.el-menu) {
     border-right: none;
+    background-color: $base-menu-scrollbar-background;
   }
-  .popper-class {
-    background-color: red;
+  :deep(.el-sub-menu__title:hover) {
+    background-color: $base-menu-scrollbar-background;
   }
 }
 </style>
