@@ -13,7 +13,7 @@
     </div>
     <el-button
       v-if="setting.foldMenuPos === 'inside' && setting.showFoldMenu"
-      @click="handleClick"
+      @click="layoutSettingStore.setFold()"
       :icon="layoutSettingStore.fold ? 'Expand' : 'Fold'"
       class="layout-fold-btn"
     />
@@ -24,9 +24,6 @@
 import setting from '@/setting';
 import useLayoutSettingStore from '@/store/modules/setting';
 const layoutSettingStore = useLayoutSettingStore();
-const handleClick = () => {
-  layoutSettingStore.fold = !layoutSettingStore.fold;
-};
 </script>
 
 <script lang="ts">

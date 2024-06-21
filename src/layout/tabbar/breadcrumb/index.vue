@@ -1,6 +1,6 @@
 <template>
   <el-button
-    @click="handleClick"
+    @click="layoutSettingStore.setFold()"
     :icon="layoutSettingStore.fold ? 'Expand' : 'Fold'"
     class="layout-fold-btn"
     v-if="setting.showFoldMenu && setting.foldMenuPos === 'outside'"
@@ -32,11 +32,6 @@ import useLayoutSettingStore from '@/store/modules/setting';
 import { useRoute } from 'vue-router';
 import setting from '@/setting';
 const layoutSettingStore = useLayoutSettingStore();
-const handleClick = () => {
-  layoutSettingStore.fold = !layoutSettingStore.fold;
-  layoutSettingStore.saveSetting();
-};
-
 const $route = useRoute();
 </script>
 

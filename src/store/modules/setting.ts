@@ -12,6 +12,10 @@ const useLayoutSettingStore = defineStore('SettingStore', () => {
   const themeColor = ref(
     storageSetting.themeColor || defaultSettings.themeColor,
   ); // 主题色
+  const setFold = () => {
+    fold.value = !fold.value;
+    saveSetting();
+  };
   const setDarkMode = (darkMode_: boolean) => {
     darkMode.value = darkMode_;
     // 获取html根节点
@@ -43,6 +47,7 @@ const useLayoutSettingStore = defineStore('SettingStore', () => {
     refresh,
     darkMode,
     themeColor,
+    setFold,
     setDarkMode,
     setThemeColor,
     saveSetting,
